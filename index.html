@@ -15,23 +15,55 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
   font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  background:radial-gradient(circle at 30% 20%,#2a2f3a,#0d0f14 70%);
+  background:radial-gradient(circle at 50% 40%,#1b1b1b,#070707 72%);
   color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
 /* ========== CADRE iPHONE 18 ========== */
-.stage{transform-origin:center center}
+/* ---- scène 3D ---- */
+html,body{touch-action:none}
+.scene{position:relative;perspective:2600px;perspective-origin:50% 42%;width:430px;height:900px;margin:58px 0 92px}
+.scene::before{content:"";position:absolute;left:50%;top:44%;width:1100px;height:1100px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,210,0,.20),rgba(255,210,0,.05) 38%,transparent 66%);pointer-events:none}
+.stage{position:relative;width:430px;height:900px;transform-origin:center center;transform-style:preserve-3d}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.body3d{position:absolute;inset:0;transform-style:preserve-3d;
+  --rail:linear-gradient(90deg,#2a2a2d,#6d6d73 16%,#38383d 50%,#6d6d73 84%,#242427);
+  --frame:linear-gradient(145deg,#8e8e93,#3a3a3c 35%,#1c1c1e 60%,#6b6b70);
+  --back:linear-gradient(150deg,#34343a,#111113 70%);
+  --lens:#0a0a0c;--word:rgba(255,255,255,.78)}
+.body3d.f-argent{--word:rgba(17,17,17,.85);--rail:linear-gradient(90deg,#9a9aa0,#f2f2f5 16%,#b7b7bd 50%,#f2f2f5 84%,#8c8c92);--frame:linear-gradient(145deg,#f4f4f6,#b9b9be 40%,#8f8f95 62%,#e6e6ea);--back:linear-gradient(150deg,#f1f1f3,#bdbdc2 70%)}
+.body3d.f-jaune{--word:rgba(17,17,17,.85);--rail:linear-gradient(90deg,#a98400,#ffe36b 16%,#e2b600 50%,#ffe36b 84%,#9b7700);--frame:linear-gradient(145deg,#ffe36b,#e0b400 40%,#b88f00 62%,#ffd84d);--back:linear-gradient(150deg,#ffdf4d,#f0b800 70%)}
+.layer{position:absolute;inset:0;border-radius:68px;background:var(--rail)}
+.btn3d{position:absolute;width:10px;background:var(--rail);border-radius:3px}
 .iphone{
-  position:relative;width:430px;height:900px;border-radius:68px;padding:12px;
-  background:linear-gradient(145deg,#8e8e93,#3a3a3c 35%,#1c1c1e 60%,#6b6b70);
-  box-shadow:0 0 0 2px #0a0a0a,0 40px 90px rgba(0,0,0,.6),inset 0 0 6px rgba(255,255,255,.35);
+  position:absolute;left:0;top:0;width:430px;height:900px;border-radius:68px;padding:12px;
+  background:var(--frame);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transform:translateZ(22px);
+  box-shadow:0 0 0 2px #0a0a0a,inset 0 0 6px rgba(255,255,255,.35);
 }
-.iphone::before{ /* bouton action + volume */
-  content:"";position:absolute;left:-4px;top:150px;width:4px;height:32px;border-radius:3px 0 0 3px;background:#4a4a4e;
-  box-shadow:0 60px 0 #4a4a4e,0 120px 0 #4a4a4e;
-}
-.iphone::after{ /* bouton power */
-  content:"";position:absolute;right:-4px;top:210px;width:4px;height:96px;border-radius:0 3px 3px 0;background:#4a4a4e;
-}
+.glare{position:absolute;inset:0;border-radius:68px;pointer-events:none;z-index:900;mix-blend-mode:screen;
+  background:linear-gradient(112deg,rgba(255,255,255,0) calc(var(--gx,50%) - 22%),rgba(255,255,255,.16) var(--gx,50%),rgba(255,255,255,0) calc(var(--gx,50%) + 22%))}
+.back3d{position:absolute;left:0;top:0;width:430px;height:900px;border-radius:68px;background:var(--back);
+  transform:translateZ(-22px) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 0 0 2px #0a0a0a,inset 0 0 10px rgba(255,255,255,.25);overflow:hidden}
+.back3d::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(255,255,255,.08))}
+.camplate{position:absolute;left:26px;top:26px;width:176px;height:176px;border-radius:46px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(0,0,0,.35));box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 6px 16px rgba(0,0,0,.35)}
+.lens{position:absolute;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b4560,var(--lens) 55%);box-shadow:0 0 0 5px #8e8e93,0 0 0 8px #3a3a3c,inset 0 0 8px #000}
+.lens::after{content:"";position:absolute;left:18px;top:16px;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.45);filter:blur(1.5px)}
+.flash{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff6c9,#e8d27a);box-shadow:0 0 0 3px #4a4a4e}
+.back-logo{position:absolute;left:50%;top:560px;width:150px;height:150px;transform:translateX(-50%);background:#fff;border-radius:38px;padding:14px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.back-word{position:absolute;left:0;right:0;top:732px;text-align:center;font-size:19px;font-weight:800;letter-spacing:6px;color:var(--word)}
+.ground{position:absolute;left:50%;top:922px;width:420px;height:46px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.65),rgba(0,0,0,0) 70%);filter:blur(7px);pointer-events:none}
+/* interface 3D */
+.badge3d{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);color:#fff;padding:9px 16px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:1.4px;white-space:nowrap}
+.badge3d b{color:#FFD200}
+.ctl{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;background:rgba(20,20,20,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);padding:7px;border-radius:30px;max-width:calc(100vw - 16px)}
+.ctl button{border:none;background:transparent;color:#ddd;font:700 13px inherit;font-family:inherit;padding:10px 13px;border-radius:22px;cursor:pointer;white-space:nowrap;transition:.2s}
+.ctl button.on{background:#FFD200;color:#111}
+.ctl .sep{width:1px;height:22px;background:rgba(255,255,255,.18);margin:0 3px}
+.ctl .sw{width:26px;height:26px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+.ctl .sw.on{border-color:#FFD200;box-shadow:0 0 0 2px #111,0 0 0 4px #FFD200;background-clip:padding-box}
+.hint3d{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:40;color:rgba(255,255,255,.55);font-size:12px;font-weight:600;letter-spacing:.4px;transition:opacity .6s;pointer-events:none;text-align:center;width:90vw}
+@media (max-width:520px){.ctl button{padding:9px 9px;font-size:12px}.badge3d{font-size:10px;padding:7px 11px}}
 .bezel{width:100%;height:100%;background:#000;border-radius:56px;padding:4px;overflow:hidden}
 .viewport{position:relative;width:100%;height:100%;background:#fff;border-radius:52px;overflow:hidden}
 .island{
@@ -53,7 +85,7 @@ body{
 
 /* ========== ÉCRANS ========== */
 .screen{
-  position:absolute;inset:0;overflow-y:auto;background:#fff;padding-bottom:110px;
+  touch-action:pan-y;position:absolute;inset:0;overflow-y:auto;background:#fff;padding-bottom:110px;
   opacity:0;pointer-events:none;transform:translateX(24px);transition:opacity .28s ease,transform .28s ease;
   scrollbar-width:none;
 }
@@ -73,6 +105,22 @@ body{
 .sos{background:#fff!important;display:flex!important;align-items:center;justify-content:center;padding:0}
 .sos .ic{width:112px;height:112px}
 .tab .ic{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.set-group{background:#fff;border-radius:18px;border:1px solid #F0F0F0;box-shadow:0 2px 10px rgba(0,0,0,.05);overflow:hidden}
+.set-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #f3f3f3;cursor:pointer;transition:background .15s}
+.set-row:last-child{border-bottom:none}
+.set-row:active{background:#fafafa}
+.set-row .t{flex:1;min-width:0}
+.set-row .t b{display:block;font-size:14px}
+.set-row .t small{color:var(--muted);font-size:12px;line-height:1.35;display:block;margin-top:2px}
+.set-row .chev{color:#aaa;font-size:20px}
+.toggle{width:50px;height:30px;border-radius:16px;background:#d6d6d9;position:relative;flex-shrink:0;transition:background .2s}
+.toggle::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,1.4,.5,1),background .2s}
+.toggle.on{background:var(--gold)}
+.toggle.on::after{transform:translateX(20px);background:#111}
+.big-text .content{zoom:1.1}
+body.reduce .screen,body.reduce .toast{transition:none!important}
+body.reduce *{animation:none!important}
+.gear-btn{left:auto;right:60px}
 .btn-label{display:flex;align-items:center;gap:10px}
 .hero-road{position:absolute;left:50%;bottom:-6px;width:280px;height:160px;transform:translateX(-50%);color:#fff;opacity:.09;z-index:0}
 .hero h2,.hero p,.route-chip{position:relative;z-index:1}
@@ -217,6 +265,7 @@ body{
 <symbol id="i-driver" viewBox="0 0 100 100"><path d="M26 28 Q50 6 74 28 L76 33 H24Z"/><circle cx="50" cy="20" r="3.5" fill="#fff"/><path d="M28 38 Q50 50 72 38 V42 Q50 54 28 42Z"/><path d="M34 46 H66 V54 Q50 70 34 54Z"/><path d="M20 80 L24 64 Q28 54 38 52 L50 62 L62 52 Q72 54 76 64 L80 80Z"/><path d="M26 66 Q50 48 74 66" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="24" cy="74" rx="9" ry="12"/><ellipse cx="76" cy="74" rx="9" ry="12"/><path d="M42 68 H58 L62 90 H38Z"/></symbol>
 </svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-gear" viewBox="0 0 100 100"><path fill-rule="evenodd" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M41.5 18.1 L43.1 6.5 L56.9 6.5 L58.5 18.1 L66.5 21.4 L75.9 14.4 L85.6 24.1 L78.6 33.5 L81.9 41.5 L93.5 43.1 L93.5 56.9 L81.9 58.5 L78.6 66.5 L85.6 75.9 L75.9 85.6 L66.5 78.6 L58.5 81.9 L56.9 93.5 L43.1 93.5 L41.5 81.9 L33.5 78.6 L24.1 85.6 L14.4 75.9 L21.4 66.5 L18.1 58.5 L6.5 56.9 L6.5 43.1 L18.1 41.5 L21.4 33.5 L14.4 24.1 L24.1 14.4 L33.5 21.4Z M50 36 A14 14 0 1 0 50.01 36Z"/></symbol>
 <symbol id="i-docok" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M72 44 V28 A12 12 0 0 0 60 16 H28 A12 12 0 0 0 16 28 V72 A12 12 0 0 0 28 84 H44"/><path d="M30 28 H54 M30 42 H66 M30 54 H52 M30 66 H44"/><circle cx="72" cy="68" r="17"/><path d="M64 68 L70 74 L81 62"/></g></symbol>
 <symbol id="i-history" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 52 A27 27 0 1 0 31 31"/><path d="M25 27 V41 H39"/><path d="M50 34 V51 L62 61"/></g></symbol>
 <symbol id="i-sos" viewBox="0 0 100 100"><circle cx="58" cy="47" r="38" fill="#F93B57" stroke="#111" stroke-width="5"/><path d="M40 16 Q48 11 54 12" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="62" y="58" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="27" text-anchor="middle" fill="#111">SOS</text><path d="M9 33 Q4 43 15 59 Q31 84 58 93 Q70 95 75 86 L67 76 Q63 72 57 74 L52 76 Q41 70 31 57 Q27 50 29 45 L31 39 Q32 34 28 32 L20 22 Q12 24 9 33Z" fill="#4CD395" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M20 22 L28 12 Q34 10 38 16 L28 32Z M67 76 L76 68 Q81 70 84 76 L75 86Z" fill="#B9C5D1" stroke="#111" stroke-width="4" stroke-linejoin="round"/></symbol>
@@ -227,7 +276,22 @@ body{
 <g fill="#000"><rect x="14" y="40" width="9" height="9"/><rect x="32" y="40" width="9" height="9"/><rect x="50" y="40" width="9" height="9"/><rect x="68" y="40" width="9" height="9"/>
 <rect x="23" y="49" width="9" height="9"/><rect x="41" y="49" width="9" height="9"/><rect x="59" y="49" width="9" height="9"/><rect x="77" y="49" width="9" height="9"/></g>
 </symbol></svg>
+<div class="badge3d">TRAJETPARTAGÉ · <b>EXPÉRIENCE CLIENT EN 3D</b></div>
+<div class="scene" id="scene">
 <div class="stage" id="stage">
+<div class="ground" id="ground"></div>
+<div class="rig" id="rig">
+<div class="body3d" id="body3d">
+<div id="layers"></div>
+<div class="btn3d" style="left:-5px;top:150px;height:34px;transform:translateX(-2px) rotateY(90deg)"></div>
+<div class="btn3d" style="left:-5px;top:215px;height:62px;transform:translateX(-2px) rotateY(90deg)"></div>
+<div class="btn3d" style="left:-5px;top:290px;height:62px;transform:translateX(-2px) rotateY(90deg)"></div>
+<div class="btn3d" style="left:425px;top:230px;height:104px;transform:translateX(2px) rotateY(90deg)"></div>
+<div class="back3d">
+  <div class="camplate"><div class="lens" style="left:20px;top:20px"></div><div class="lens" style="left:88px;top:20px"></div><div class="lens" style="left:54px;top:88px"></div><div class="flash" style="left:136px;top:96px"></div></div>
+  <div class="back-logo"><svg style="width:100%;height:100%"><use href="#logo"/></svg></div>
+  <div class="back-word">TRAJETPARTAGÉ</div>
+</div>
 <div class="iphone">
 <div class="bezel">
 <div class="viewport" id="vp">
@@ -515,9 +579,10 @@ body{
 
   <!-- 20 PROFIL -->
   <div id="screen-profile" class="screen" data-bar="light" data-nav="on" data-tab="4">
-    <div class="screen-header"><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1 style="margin-top:0">Mon profil</h1><p>Gérez vos informations et votre confiance.</p></div>
+    <div class="screen-header"><button class="back-btn gear-btn" onclick="go('screen-settings')" aria-label="Paramètres"><svg class="ic" style="width:20px;height:20px"><use href="#i-gear"/></svg></button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1 style="margin-top:0">Mon profil</h1><p>Gérez vos informations et votre confiance.</p></div>
     <div class="content">
-      <div class="trust" style="margin-bottom:14px"><div class="ring" style="--p:75%"><b><svg class="ic" style="width:32px;height:32px;color:#fff"><use href="#i-user"/></svg></b></div><div><div style="font-size:19px;font-weight:800">Marc Guédé</div><div style="font-size:12px;opacity:.85">Membre depuis 2026 · ★ 4,9 / 5</div><div style="font-size:12px;margin-top:4px;color:var(--gold);font-weight:700">Profil presque complet</div></div></div>
+      <div class="trust" style="margin-bottom:14px"><div class="ring" style="--p:75%"><b><svg class="ic" style="width:32px;height:32px;color:#fff"><use href="#i-user"/></svg></b></div><div><div class="prof-name" style="font-size:19px;font-weight:800">Marc Guédé</div><div style="font-size:12px;opacity:.85">Membre depuis 2026 · ★ 4,9 / 5</div><div style="font-size:12px;margin-top:4px;color:var(--gold);font-weight:700">Profil presque complet</div></div></div>
+      <div class="card" onclick="go('screen-settings')"><div class="card-row"><b><svg class="ic sm"><use href="#i-gear"/></svg> Paramètres</b><span class="card-sub">›</span></div><div class="card-sub">Compte, notifications, sécurité, préférences</div></div>
       <div class="card" onclick="go('screen-verify')"><div class="card-row"><b><svg class="ic sm"><use href="#i-docok"/></svg> Vérification d'identité</b><span class="card-sub">1/3 ›</span></div><div class="card-sub">Complétez pour débloquer le badge « Vérifié »</div></div>
       <div class="card" onclick="go('screen-driver')"><div class="card-row"><b><svg class="ic sm"><use href="#i-driver"/></svg> Passer en mode conducteur</b><span class="card-sub">›</span></div><div class="card-sub">Publiez vos trajets et gagnez de l'argent</div></div>
       <div class="card" onclick="go('screen-trips',true)"><div class="card-row"><b><svg class="ic sm"><use href="#i-history"/></svg> Historique</b><span class="card-sub">›</span></div><div class="card-sub">Trajets passés et réservations</div></div>
@@ -525,6 +590,69 @@ body{
       <div class="card" onclick="go('screen-sos')"><div class="card-row"><b><svg class="ic sm"><use href="#i-sos"/></svg> Sécurité & contacts d'urgence</b><span class="card-sub">›</span></div><div class="card-sub">Partage de trajet, SOS</div></div>
       <div class="card" onclick="toast('Support disponible 7j/7')"><div class="card-row"><b><svg class="ic sm"><use href="#i-chat"/></svg> Aide & assistance</b><span class="card-sub">›</span></div><div class="card-sub">Nous contacter</div></div>
       <p style="text-align:center;margin:24px 0"><a class="link-s" style="color:var(--amber)" onclick="go('screen-onboarding',true)">Se déconnecter</a></p>
+    </div>
+  </div>
+
+  <!-- 21 PARAMÈTRES -->
+  <div id="screen-settings" class="screen" data-bar="light" data-nav="on" data-tab="4">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Paramètres</h1><p>Personnalisez votre expérience.</p></div>
+    <div class="content">
+      <div class="card" onclick="go('screen-account')"><div class="trip-top"><div class="avatar"><span class="prof-ini">MG</span><span class="tick">✓</span></div><div class="trip-info"><div class="trip-name prof-name">Marc Guédé</div><div class="trip-meta">+225 07 00 00 00 00</div></div><span class="card-sub">Modifier ›</span></div></div>
+
+      <h2 class="section-title">Compte</h2>
+      <div class="set-group">
+        <div class="set-row" onclick="go('screen-account')"><div class="t"><b>Informations personnelles</b><small>Nom, téléphone, e-mail, ville</small></div><span class="chev">›</span></div>
+        <div class="set-row" onclick="go('screen-verify')"><div class="t"><b>Vérification d'identité</b><small>Pièce d'identité, selfie, permis</small></div><span class="chev">›</span></div>
+        <div class="set-row" onclick="toast('Lien de réinitialisation envoyé par SMS')"><div class="t"><b>Changer le mot de passe</b><small>Un lien vous sera envoyé par SMS</small></div><span class="chev">›</span></div>
+      </div>
+
+      <h2 class="section-title">Notifications</h2>
+      <div class="set-group">
+      <div class="set-row" data-k="notifBook" data-l="Réservations"><div class="t"><b>Réservations</b><small>Confirmations et demandes de passagers</small></div><div class="toggle"></div></div>
+      <div class="set-row" data-k="notifMsg" data-l="Messages"><div class="t"><b>Messages</b><small>Nouveaux messages des conducteurs</small></div><div class="toggle"></div></div>
+      <div class="set-row" data-k="notifRemind" data-l="Rappel de départ"><div class="t"><b>Rappel de départ</b><small>Une heure avant votre trajet</small></div><div class="toggle"></div></div>
+      <div class="set-row" data-k="notifPromo" data-l="Offres et nouveautés"><div class="t"><b>Offres et nouveautés</b><small>Promotions, jamais plus d'une par semaine</small></div><div class="toggle"></div></div>
+      </div>
+
+      <h2 class="section-title">Sécurité</h2>
+      <div class="set-group">
+      <div class="set-row" data-k="autoShare" data-l="Partage automatique"><div class="t"><b>Partage de trajet automatique</b><small>Vos proches suivent votre trajet en direct</small></div><div class="toggle"></div></div>
+      <div class="set-row" data-k="faceId" data-l="Face ID"><div class="t"><b>Déverrouillage Face ID</b><small>Protège l'accès à votre compte</small></div><div class="toggle"></div></div>
+        <div class="set-row" onclick="go('screen-sos')"><div class="t"><b>Contacts d'urgence et SOS</b><small>Alerte, police, signalement</small></div><span class="chev">›</span></div>
+      </div>
+
+      <h2 class="section-title">Préférences</h2>
+      <div class="set-group">
+      <div class="set-row" data-k="bigText" data-l="Texte plus grand"><div class="t"><b>Texte plus grand</b><small>Améliore la lisibilité de l'application</small></div><div class="toggle"></div></div>
+      <div class="set-row" data-k="reduceMotion" data-l="Animations réduites"><div class="t"><b>Animations réduites</b><small>Moins de mouvement dans l'interface et la 3D</small></div><div class="toggle"></div></div>
+        <div class="set-row" style="cursor:default;display:block"><div class="t"><b>Paiement par défaut</b><small>Présélectionné au moment de réserver</small></div>
+          <div class="chips" id="defPay" style="margin-top:12px"><div class="chip" data-p="Wave">Wave</div><div class="chip" data-p="Orange Money">Orange Money</div><div class="chip" data-p="MTN MoMo">MTN MoMo</div></div></div>
+      </div>
+
+      <h2 class="section-title">À propos</h2>
+      <div class="set-group">
+        <div class="set-row" onclick="toast('Support disponible 7j/7')"><div class="t"><b>Aide et assistance</b></div><span class="chev">›</span></div>
+        <div class="set-row" onclick="toast('Conditions d\'utilisation')"><div class="t"><b>Conditions d'utilisation</b></div><span class="chev">›</span></div>
+        <div class="set-row" onclick="toast('Politique de confidentialité')"><div class="t"><b>Confidentialité</b></div><span class="chev">›</span></div>
+      </div>
+
+      <button class="btn-secondary" style="justify-content:center;margin-top:20px" onclick="go('screen-onboarding',true)">Se déconnecter</button>
+      <button class="btn-secondary" id="delBtn" style="justify-content:center;color:#d93025" onclick="delAccount()">Supprimer mon compte</button>
+      <p class="footer-note">TrajetPartagé 1.0 · Prototype</p>
+    </div>
+  </div>
+
+  <!-- 22 INFORMATIONS PERSONNELLES -->
+  <div id="screen-account" class="screen" data-bar="light" data-nav="on" data-tab="4">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Mes informations</h1><p>Gardez votre profil à jour.</p></div>
+    <div class="content">
+      <div style="text-align:center;margin:6px 0 18px"><div class="avatar" style="width:84px;height:84px;font-size:28px;margin:0 auto 10px;border-radius:26px"><span class="prof-ini">MG</span><span class="tick" style="width:24px;height:24px;font-size:13px">✓</span></div>
+        <span class="link-s" onclick="toast('Choisir une photo…')">Changer la photo</span></div>
+      <div class="input-group"><label>Nom complet</label><input id="acName" class="input-field" value="Marc Guédé"></div>
+      <div class="input-group"><label>Téléphone</label><input class="input-field" type="tel" value="+225 07 00 00 00 00"></div>
+      <div class="input-group"><label>E-mail</label><input class="input-field" type="email" placeholder="vous@exemple.com"></div>
+      <div class="input-group"><label>Ville</label><input class="input-field" value="Abidjan"></div>
+      <button class="btn-primary" onclick="saveAccount()">Enregistrer</button>
     </div>
   </div>
 
@@ -539,7 +667,19 @@ body{
   <div class="home-indicator" id="homeInd"></div>
 </div>
 </div>
+<div class="glare" id="glare"></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="hint3d" id="hint3d">Glissez dans le décor pour tourner le téléphone · l'écran reste utilisable</div>
+<div class="ctl" id="ctl">
+  <button data-v="face" class="on">Face</button><button data-v="tq">3/4</button><button data-v="side">Côté</button><button data-v="back">Dos</button>
+  <span class="sep"></span>
+  <button class="sw on" data-c="" style="background:#1c1c1e" aria-label="Noir"></button><button class="sw" data-c="f-argent" style="background:#d9d9de" aria-label="Argent"></button><button class="sw" data-c="f-jaune" style="background:#FFD200" aria-label="Jaune taxi"></button>
+  <span class="sep"></span>
+  <button id="autoBtn" class="on">⟳ Auto</button>
 </div>
 
 <script>
@@ -557,7 +697,7 @@ function tick(){const d=new Date();$('clock').textContent=d.getHours()+':'+Strin
 tick();setInterval(tick,20000);
 
 /* échelle du téléphone */
-function fit(){const s=Math.min(1,(innerHeight-20)/900,(innerWidth-10)/430);$('stage').style.transform='scale('+s+')'}
+function fit(){const s=Math.min(1.15,(innerHeight-200)/900,(innerWidth-24)/430);$('stage').style.transform='scale('+s+')'}
 addEventListener('resize',fit);fit();
 
 /* navigation */
@@ -654,6 +794,7 @@ const _show=show;show=function(id){
   if(id==='screen-track')setFrame('mapTrack',dirSrc($('from').value,$('to').value));
   if(id==='screen-publish')refreshPub();
   if(id==='screen-payment'){
+    payM=SET.defPay;document.querySelectorAll('.payment-method').forEach(m=>m.classList.toggle('selected',m.textContent.includes(SET.defPay)));
     const tot=sel.p*paxN;
     $('pRoute').textContent=$('from').value+' → '+$('to').value;
     $('pWho').textContent=document.querySelector('#dateChips .chip.on').textContent+' • '+sel.t+' • '+sel.n;
@@ -696,8 +837,102 @@ function stars(n){document.querySelectorAll('#stars span').forEach((s,i)=>s.clas
 let seatsN=3;
 function seats(d){seatsN=Math.max(1,Math.min(6,seatsN+d));$('seats').textContent=seatsN;sum()}
 function sum(){const p=parseInt(($('pPriceIn').value||'0').replace(/\D/g,''))||0;$('gain').textContent=fmt(p*seatsN)}
+/* ================= PARAMÈTRES ================= */
+const SET={notifBook:true,notifMsg:true,notifRemind:true,notifPromo:false,autoShare:true,faceId:false,bigText:false,reduceMotion:false,defPay:'Wave',name:'Marc Guédé'};
+try{Object.assign(SET,JSON.parse(localStorage.getItem('tp_settings')||'{}'))}catch(e){}
+function saveSet(){try{localStorage.setItem('tp_settings',JSON.stringify(SET))}catch(e){}}
+function initials(n){return n.trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?'}
+function applySet(){
+  document.querySelectorAll('.set-row[data-k]').forEach(r=>r.querySelector('.toggle').classList.toggle('on',!!SET[r.dataset.k]));
+  $('vp').classList.toggle('big-text',!!SET.bigText);
+  document.body.classList.toggle('reduce',!!SET.reduceMotion);
+  document.querySelectorAll('#defPay .chip').forEach(c=>c.classList.toggle('on',c.dataset.p===SET.defPay));
+  document.querySelectorAll('.prof-name').forEach(e=>e.textContent=SET.name);
+  document.querySelectorAll('.prof-ini').forEach(e=>e.textContent=initials(SET.name));
+  payM=SET.defPay;
+}
+document.querySelectorAll('.set-row[data-k]').forEach(r=>r.addEventListener('click',()=>{
+  const k=r.dataset.k;SET[k]=!SET[k];applySet();saveSet();toast((SET[k]?'Activé · ':'Désactivé · ')+r.dataset.l);
+}));
+document.querySelectorAll('#defPay .chip').forEach(c=>c.addEventListener('click',()=>{SET.defPay=c.dataset.p;applySet();saveSet();toast('Paiement par défaut : '+c.dataset.p)}));
+function saveAccount(){
+  const n=$('acName').value.trim();
+  if(!n){$('acName').classList.add('err');toast('Entrez votre nom');return}
+  $('acName').classList.remove('err');SET.name=n;applySet();saveSet();toast('Informations enregistrées ✓');back();
+}
+let delArm=0;
+function delAccount(){
+  const b=$('delBtn');
+  if(!delArm){delArm=1;b.textContent='Appuyez encore pour confirmer';setTimeout(()=>{delArm=0;b.textContent='Supprimer mon compte'},4000)}
+  else{delArm=0;b.textContent='Supprimer mon compte';toast('Demande envoyée. Un SMS de confirmation vous sera envoyé.')}
+}
+applySet();
+
 /* init */
 show('screen-onboarding');
+
+/* ================= 3D ================= */
+(function(){
+  const lay=$('layers');
+  for(let z=-20;z<=20;z+=2){const d=document.createElement('div');d.className='layer';d.style.transform='translateZ('+z+'px)';lay.appendChild(d)}
+  const rig=$('rig'),glare=$('glare'),ground=$('ground'),body3d=$('body3d'),hint=$('hint3d');
+  const V={face:[0,0],tq:[-8,-32],side:[-4,-78],back:[0,180]};
+  let cur={x:0,y:0},tgt={x:0,y:0},mode='auto',t0=performance.now(),lastMove=0,lastUse=0,useMs=3000,drag=null,bobAmp=0;
+  function norm(a,ref){return a+360*Math.round((ref-a)/360)}
+  function inScreen(el){return !!(el&&el.closest&&el.closest('.viewport'))}
+  function setBtns(v){document.querySelectorAll('#ctl [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('autoBtn').classList.toggle('on',v==='auto')}
+  /* dès qu'on touche l'écran, le téléphone se redresse et reste immobile : l'interface marche toujours */
+  function useScreen(ms){
+    if(mode==='auto'||mode==='hover'||mode==='use'){
+      mode='use';lastUse=performance.now();useMs=ms;tgt.x=0;tgt.y=norm(0,cur.y);setBtns('');hint.style.opacity=0;
+    }
+  }
+  window.setView=function(v){const a=V[v];mode='hold';tgt.x=a[0];tgt.y=norm(a[1],cur.y);setBtns(v);hint.style.opacity=0}
+  document.querySelectorAll('#ctl [data-v]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+  $('autoBtn').addEventListener('click',()=>{mode='auto';setBtns('auto')});
+  document.querySelectorAll('#ctl .sw').forEach(b=>b.addEventListener('click',()=>{
+    body3d.className='body3d '+b.dataset.c;document.querySelectorAll('#ctl .sw').forEach(x=>x.classList.toggle('on',x===b))}));
+  addEventListener('pointerdown',e=>{
+    if(e.target.closest('#ctl'))return;
+    if(inScreen(e.target)){useScreen(e.pointerType==='mouse'?3000:9000);return}
+    drag={x:e.clientX,y:e.clientY,cx:cur.x,cy:cur.y};mode='hold';setBtns('');hint.style.opacity=0;
+  });
+  addEventListener('pointermove',e=>{
+    if(drag){tgt.y=drag.cy+(e.clientX-drag.x)*.45;tgt.x=Math.max(-40,Math.min(40,drag.cx-(e.clientY-drag.y)*.3));cur.y+=(tgt.y-cur.y)*.5;return}
+    if(inScreen(e.target)){useScreen(e.pointerType==='mouse'?3000:9000);return}
+    if(e.pointerType!=='mouse'||mode==='use')return;
+    if(mode==='auto'||mode==='hover'){
+      mode='hover';lastMove=performance.now();
+      tgt.y=(e.clientX/innerWidth-.5)*22;tgt.x=-(e.clientY/innerHeight-.5)*12;
+    }
+  });
+  ['click','wheel','keydown','touchmove'].forEach(ev=>addEventListener(ev,e=>{if(mode==='use'&&inScreen(e.target))lastUse=performance.now()},{capture:true,passive:true}));
+  addEventListener('pointerup',()=>{drag=null});
+  addEventListener('pointercancel',()=>{drag=null});
+  function loop(now){
+    const t=(now-t0)/1000;
+    if(mode==='use'&&now-lastUse>useMs)mode='auto';
+    if(mode==='hover'&&now-lastMove>3500)mode='auto';
+    const calm=!!SET.reduceMotion;
+    if(mode==='auto'){
+      if(calm){tgt.x=0;tgt.y=norm(0,cur.y)}
+      else{tgt.y=norm(Math.sin(t*.55)*20,cur.y);tgt.x=-3+Math.sin(t*.4)*3}
+    }
+    const k=drag?.35:(mode==='use'?.16:.075);
+    cur.x+=(tgt.x-cur.x)*k;cur.y+=(tgt.y-cur.y)*k;
+    const wantBob=(calm||mode==='use'||drag)?0:6;
+    bobAmp+=(wantBob-bobAmp)*.1;
+    const bob=Math.sin(t*1.3)*bobAmp;
+    rig.style.transform='translateY('+bob.toFixed(2)+'px) rotateX('+cur.x.toFixed(2)+'deg) rotateY('+cur.y.toFixed(2)+'deg)';
+    const yn=((cur.y%360)+540)%360-180;
+    glare.style.setProperty('--gx',(50-yn*1.1)+'%');
+    ground.style.transform='translateX(-50%) scale('+(1-Math.abs(bob)*.004)+')';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  setTimeout(()=>{hint.style.opacity=0},9000);
+})();
+
 </script>
 </body>
 </html>
