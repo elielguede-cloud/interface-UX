@@ -1,1084 +1,703 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TrajetPartagé — Prototype UX</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f5f5f7;
-            color: #1a1a1a;
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 10px 0;
-        }
-
-        /* Container téléphone */
-        .phone {
-            width: 100%;
-            max-width: 390px;
-            height: 100vh;
-            max-height: 844px;
-            background: #ffffff;
-            border-radius: 0;
-            overflow: hidden;
-            position: relative;
-            box-shadow: 0 0 0 1px rgba(0,0,0,0.06);
-        }
-
-        /* Écrans */
-        .screen {
-            display: none;
-            width: 100%;
-            height: 100%;
-            overflow-y: auto;
-            padding-bottom: 80px; /* espace pour nav bas */
-        }
-
-        .screen.active {
-            display: block;
-        }
-
-        /* Header écran */
-        .screen-header {
-            background: #0E4F3C;
-            color: #ffffff;
-            padding: 16px 16px 12px 16px;
-            position: relative;
-        }
-
-        .screen-header h1 {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 4px;
-            letter-spacing: -0.5px;
-        }
-
-        .screen-header p {
-            font-size: 14px;
-            color: rgba(255,255,255,0.85);
-            margin-bottom: 16px;
-        }
-
-        .back-btn {
-            position: absolute;
-            left: 16px;
-            top: 16px;
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-        .logo-top {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            color: #FFD166;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        /* Contenu */
-        .content {
-            padding: 16px;
-        }
-
-        /* Boutons */
-        .btn-primary {
-            background: #D85B2E;
-            color: #ffffff;
-            border: none;
-            padding: 16px 20px;
-            border-radius: 14px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 12px;
-            transition: transform 0.1s;
-        }
-
-        .btn-primary:active {
-            transform: scale(0.98);
-        }
-
-        .btn-secondary {
-            background: #ffffff;
-            color: #1a1a1a;
-            border: 1px solid #E5E5E5;
-            padding: 14px 20px;
-            border-radius: 14px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 12px;
-            text-align: left;
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: #0E4F3C;
-            border: 1px solid #0E4F3C;
-            padding: 12px 20px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-block;
-            margin-top: 8px;
-        }
-
-        /* Champs */
-        .input-group {
-            margin-bottom: 16px;
-        }
-
-        .input-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #666;
-            margin-bottom: 6px;
-        }
-
-        .input-field {
-            width: 100%;
-            padding: 14px 16px;
-            border: 1px solid #E5E5E5;
-            border-radius: 12px;
-            font-size: 16px;
-            background: #FAFAFA;
-        }
-
-        .input-field:focus {
-            outline: none;
-            border-color: #0E4F3C;
-        }
-
-        /* Cartes */
-        .card {
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            border: 1px solid #F0F0F0;
-        }
-
-        .card-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .card-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: #1a1a1a;
-        }
-
-        .card-sub {
-            font-size: 14px;
-            color: #666;
-        }
-
-        .price {
-            font-size: 18px;
-            font-weight: 700;
-            color: #0E4F3C;
-        }
-
-        .badge {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 6px;
-            margin-left: 8px;
-        }
-
-        .badge-verified {
-            background: #E8F5EC;
-            color: #0E4F3C;
-        }
-
-        .badge-places {
-            background: #F3F4F6;
-            color: #666;
-        }
-
-        /* Liste trajets */
-        .trip-item {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .trip-avatar {
-            width: 48px;
-            height: 48px;
-            background: #E8F5EC;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            flex-shrink: 0;
-        }
-
-        .trip-info {
-            flex: 1;
-        }
-
-        .trip-name {
-            font-size: 16px;
-            font-weight: 700;
-            color: #1a1a1a;
-        }
-
-        .trip-meta {
-            font-size: 13px;
-            color: #666;
-            margin-top: 2px;
-        }
-
-        .trip-time {
-            font-size: 14px;
-            font-weight: 700;
-            color: #1a1a1a;
-        }
-
-        .trip-price {
-            font-size: 16px;
-            font-weight: 700;
-            color: #0E4F3C;
-        }
-
-        /* Navigation bas */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            width: 100%;
-            max-width: 390px;
-            background: #ffffff;
-            border-top: 1px solid #E5E5E5;
-            display: flex;
-            justify-content: space-around;
-            padding: 8px 0;
-            z-index: 100;
-        }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font-size: 11px;
-            font-weight: 600;
-            color: #999;
-            text-decoration: none;
-            padding: 6px 4px;
-            min-width: 70px;
-        }
-
-        .nav-item.active {
-            color: #0E4F3C;
-        }
-
-        .nav-item .icon {
-            font-size: 22px;
-            margin-bottom: 2px;
-        }
-
-        /* Formulaire conducteur */
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .checkbox-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .checkbox-row input {
-            margin-top: 2px;
-        }
-
-        .checkbox-row label {
-            font-size: 14px;
-            color: #444;
-            line-height: 1.4;
-        }
-
-        /* Confirmation */
-        .confirm-icon {
-            width: 64px;
-            height: 64px;
-            background: #E8F5EC;
-            border-radius: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            margin: 0 auto 24px;
-        }
-
-        .confirm-title {
-            font-size: 20px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 8px;
-        }
-
-        .confirm-sub {
-            font-size: 14px;
-            color: #666;
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        /* Liens */
-        .link {
-            text-align: center;
-            margin-top: 16px;
-            font-size: 14px;
-            color: #666;
-        }
-
-        .link a {
-            color: #0E4F3C;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .link-orange a {
-            color: #D85B2E;
-        }
-
-        /* Onboarding spécial */
-        .onboarding-hero {
-            text-align: center;
-            padding: 40px 16px 20px;
-        }
-
-        .onboarding-hero h2 {
-            font-size: 26px;
-            font-weight: 800;
-            color: #1a1a1a;
-            margin-bottom: 8px;
-        }
-
-        .onboarding-hero p {
-            font-size: 15px;
-            color: #666;
-            margin-bottom: 30px;
-            line-height: 1.5;
-        }
-
-        .route-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #F3F4F6;
-            padding: 12px 16px;
-            border-radius: 14px;
-            margin-bottom: 24px;
-        }
-
-        .route-chip span {
-            font-size: 14px;
-            font-weight: 700;
-            color: #1a1a1a;
-        }
-
-        .route-chip .arrow {
-            color: #999;
-            font-size: 14px;
-        }
-
-        .footer-note {
-            text-align: center;
-            font-size: 12px;
-            color: #999;
-            margin-top: 20px;
-        }
-
-        /* Paiement */
-        .payment-method {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: #ffffff;
-            border: 2px solid #E5E5E5;
-            border-radius: 14px;
-            padding: 14px 16px;
-            margin-bottom: 12px;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .payment-method.selected {
-            border-color: #0E4F3C;
-            background: #E8F5EC;
-        }
-
-        .payment-method input {
-            appearance: none;
-            width: 20px;
-            height: 20px;
-            border: 2px solid #999;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .payment-method.selected input {
-            border-color: #0E4F3C;
-        }
-
-        .payment-method.selected input::after {
-            content: '✓';
-            color: #0E4F3C;
-            font-weight: 900;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .payment-info {
-            font-size: 14px;
-            color: #444;
-        }
-
-        .payment-info small {
-            color: #999;
-            font-weight: 400;
-        }
-
-        .payment-icon {
-            font-size: 22px;
-        }
-
-        .total-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 18px;
-            font-weight: 700;
-            margin: 24px 0 8px;
-        }
-
-        .total-label {
-            color: #666;
-        }
-
-        /* Section titre */
-        .section-title {
-            font-size: 16px;
-            font-weight: 700;
-            margin: 24px 16px 12px;
-            color: #1a1a1a;
-        }
-
-        .frequent-item {
-            background: #ffffff;
-            border: 1px solid #E5E5E5;
-            border-radius: 14px;
-            padding: 14px 16px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .frequent-item:hover {
-            background: #F8F9FA;
-        }
-
-        .frequent-route {
-            font-weight: 700;
-            color: #1a1a1a;
-        }
-
-        .frequent-time {
-            font-size: 13px;
-            color: #666;
-        }
-
-        .chevron {
-            color: #999;
-            font-size: 18px;
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar {
-            width: 4px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #ddd;
-            border-radius: 4px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#111111">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrajetPartagé — Prototype UX (iPhone 18)</title>
+<style>
+:root{
+  --green:#111111; --green-2:#2b2b2b; --green-soft:#FFF5C2;
+  --orange:#FFD200; --gold:#FFD200; --ok:#1E8E5A; --ok-soft:#E4F5EC; --amber:#9A6B00;
+  --ink:#111; --muted:#666;
+  --line:#E5E5E5; --bg:#F5F5F7;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  background:radial-gradient(circle at 30% 20%,#2a2f3a,#0d0f14 70%);
+  color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+/* ========== CADRE iPHONE 18 ========== */
+.stage{transform-origin:center center}
+.iphone{
+  position:relative;width:430px;height:900px;border-radius:68px;padding:12px;
+  background:linear-gradient(145deg,#8e8e93,#3a3a3c 35%,#1c1c1e 60%,#6b6b70);
+  box-shadow:0 0 0 2px #0a0a0a,0 40px 90px rgba(0,0,0,.6),inset 0 0 6px rgba(255,255,255,.35);
+}
+.iphone::before{ /* bouton action + volume */
+  content:"";position:absolute;left:-4px;top:150px;width:4px;height:32px;border-radius:3px 0 0 3px;background:#4a4a4e;
+  box-shadow:0 60px 0 #4a4a4e,0 120px 0 #4a4a4e;
+}
+.iphone::after{ /* bouton power */
+  content:"";position:absolute;right:-4px;top:210px;width:4px;height:96px;border-radius:0 3px 3px 0;background:#4a4a4e;
+}
+.bezel{width:100%;height:100%;background:#000;border-radius:56px;padding:4px;overflow:hidden}
+.viewport{position:relative;width:100%;height:100%;background:#fff;border-radius:52px;overflow:hidden}
+.island{
+  position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:34px;background:#000;border-radius:20px;z-index:300;
+  display:flex;align-items:center;justify-content:flex-end;padding-right:12px;
+}
+.island i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#1b2a4a,#05070d);box-shadow:0 0 0 2px #0b0b0d}
+.statusbar{
+  position:absolute;top:0;left:0;right:0;height:54px;z-index:250;display:flex;justify-content:space-between;align-items:center;
+  padding:6px 34px 0 38px;font-size:15px;font-weight:700;color:#fff;pointer-events:none;transition:color .2s;
+}
+.statusbar.dark{color:#111}
+.sb-right{display:flex;gap:6px;align-items:center;font-size:12px}
+.battery{width:25px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative;opacity:.9}
+.battery::before{content:"";position:absolute;inset:1.5px;background:currentColor;border-radius:2px;width:75%}
+.battery::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;background:currentColor;border-radius:0 2px 2px 0}
+.home-indicator{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:3px;background:#111;z-index:400;opacity:.85}
+.home-indicator.light{background:#fff}
+
+/* ========== ÉCRANS ========== */
+.screen{
+  position:absolute;inset:0;overflow-y:auto;background:#fff;padding-bottom:110px;
+  opacity:0;pointer-events:none;transform:translateX(24px);transition:opacity .28s ease,transform .28s ease;
+  scrollbar-width:none;
+}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{opacity:1;pointer-events:auto;transform:none;z-index:10}
+.screen.back-anim{transform:translateX(-24px)}
+.screen-header{background:var(--green);color:#fff;padding:66px 20px 20px;position:relative;border-radius:0 0 28px 28px;box-shadow:0 5px 0 var(--gold)}
+.screen-header h1{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-top:22px}
+.screen-header p{font-size:14px;color:rgba(255,255,255,.85);margin-top:4px}
+.back-btn{position:absolute;left:18px;top:62px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;cursor:pointer;border:none}
+.logo-top{position:absolute;top:62px;right:18px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px;min-height:34px;display:flex;align-items:center}
+.logo-top .lg{width:34px;height:34px;background:#fff;border-radius:10px;padding:3px}
+.ic{width:20px;height:20px;fill:currentColor;flex-shrink:0}
+.ic.sm{width:17px;height:17px;vertical-align:-3px}
+.ic.xl{width:72px;height:72px;color:#cfcfcf}
+.nav-item .icon .ic{width:27px;height:27px}
+.sos{background:#fff!important;display:flex!important;align-items:center;justify-content:center;padding:0}
+.sos .ic{width:112px;height:112px}
+.tab .ic{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.btn-label{display:flex;align-items:center;gap:10px}
+.hero-road{position:absolute;left:50%;bottom:-6px;width:280px;height:160px;transform:translateX(-50%);color:#fff;opacity:.09;z-index:0}
+.hero h2,.hero p,.route-chip{position:relative;z-index:1}
+.logo-big{width:84px;height:84px;background:#fff;border-radius:24px;padding:8px;margin:0 auto 10px;box-shadow:0 10px 26px rgba(0,0,0,.35);position:relative;z-index:1}
+.wordmark{font-size:15px;font-weight:800;letter-spacing:2px;color:var(--gold);position:relative;z-index:1}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.map-chip{position:absolute;left:10px;top:10px;background:#111;color:var(--gold);padding:7px 12px;border-radius:12px;font-size:12px;font-weight:800;z-index:2;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.content{padding:18px}
+
+/* ========== COMPOSANTS ========== */
+.btn-primary{background:var(--orange);color:#111;border:none;padding:16px;border-radius:16px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:12px;transition:transform .1s,filter .2s;box-shadow:0 6px 16px rgba(255,210,0,.45)}
+.btn-primary:active{transform:scale(.97)}
+.btn-primary:disabled{filter:grayscale(.7);opacity:.55;box-shadow:none}
+.btn-green{background:var(--green);color:var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.btn-secondary{background:#fff;color:var(--ink);border:1px solid var(--line);padding:15px 18px;border-radius:16px;font-size:15px;font-weight:600;cursor:pointer;width:100%;margin-top:10px;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.btn-secondary:active{background:#f4f4f4}
+.btn-outline{background:transparent;color:var(--green);border:1px solid var(--green);padding:9px 14px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer}
+.input-group{margin-bottom:14px}
+.input-group label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+.input-field{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;background:#FAFAFA;font-family:inherit;transition:border-color .2s,background .2s}
+.input-field:focus{outline:none;border-color:var(--green);background:#fff}
+.input-field.err{border-color:#d93025;background:#fff5f4}
+.err-msg{color:#d93025;font-size:12px;margin-top:4px;display:none}
+.err-msg.show{display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid #F0F0F0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card.static{cursor:default}
+.card:not(.static):active{transform:scale(.985)}
+.card-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.card-title{font-size:15px;font-weight:700}
+.card-sub{font-size:13px;color:var(--muted)}
+.price{font-size:18px;font-weight:800;color:var(--green)}
+.badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.badge-verified{background:var(--ok-soft);color:var(--ok)}
+.badge-pro{background:#FFF3D6;color:#8a5a00}
+.badge-warn{background:#FDE8E4;color:#b3341a}
+.section-title{font-size:16px;font-weight:800;margin:22px 0 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:9px 14px;border-radius:20px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.avatar{width:48px;height:48px;border-radius:14px;background:var(--green-soft);color:var(--green);font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;position:relative}
+.avatar .tick{position:absolute;right:-5px;bottom:-5px;background:var(--ok);color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.trip-top{display:flex;gap:12px;align-items:center}
+.trip-info{flex:1;min-width:0}
+.trip-name{font-size:15px;font-weight:800}
+.trip-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.trip-time{font-size:17px;font-weight:800}
+.trip-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.stepper span{font-size:18px;font-weight:800;min-width:20px;text-align:center}
+.swap{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--gold);color:#111;border:3px solid #fff;font-size:15px;cursor:pointer;z-index:2;transition:transform .3s}
+.swap.spin{transform:translateY(-50%) rotate(180deg)}
+/* trust */
+.trust{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,var(--green),var(--green-2));color:#fff;border-radius:20px;padding:16px}
+.ring{width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--gold) var(--p,0%),rgba(255,255,255,.2) 0);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ring b{width:50px;height:50px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:16px}
+.check-list{list-style:none}
+.check-list li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f1f1f1;font-size:14px}
+.check-list .ic{width:30px;height:30px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.check-list li.done .ic{background:var(--ok);color:#fff}
+.check-list li small{display:block;color:var(--muted);font-size:12px}
+.check-list li .go{margin-left:auto;color:var(--amber);font-weight:800;font-size:13px;cursor:pointer}
+/* map */
+.map{position:relative;height:210px;border-radius:20px;overflow:hidden;background:#e9efe8;border:1px solid #dfe6de}
+.map svg{width:100%;height:100%}
+.car{animation:drive 9s linear infinite}
+@keyframes drive{0%{offset-distance:0%}100%{offset-distance:100%}}
+.pulse{animation:pulse 1.6s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+/* PIN */
+.pin-box{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.pin-box span{width:52px;height:62px;border-radius:14px;background:var(--green-soft);color:var(--green);font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.otp{display:flex;gap:10px;justify-content:center;margin:18px 0}
+.otp input{width:50px;height:60px;text-align:center;font-size:24px;font-weight:800;border:1.5px solid var(--line);border-radius:14px;background:#fafafa}
+.otp input:focus{outline:none;border-color:var(--green);background:#fff}
+/* payment */
+.payment-method{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;transition:.2s}
+.payment-method.selected{border-color:var(--green);background:var(--green-soft)}
+.pay-logo{width:42px;height:42px;border-radius:12px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.radio{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid #bbb;display:flex;align-items:center;justify-content:center}
+.payment-method.selected .radio{border-color:#111;background:var(--gold);color:#111;font-size:12px}
+.payment-method.selected .radio::after{content:"✓"}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin:18px 0 4px;font-weight:700}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:8px;padding:6px 0}
+.bubble{max-width:78%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.4}
+.bubble.in{background:#f1f1f3;border-bottom-left-radius:5px;align-self:flex-start}
+.bubble.out{background:var(--green);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.chat-input{position:absolute;bottom:34px;left:0;right:0;padding:10px 14px;background:#fff;border-top:1px solid var(--line);display:flex;gap:8px;z-index:20}
+.chat-input input{flex:1;padding:12px 16px;border-radius:22px;border:1.5px solid var(--line);font-size:15px}
+.chat-input button{width:44px;border-radius:50%;border:none;background:var(--orange);color:#111;font-size:18px;cursor:pointer}
+/* tabs */
+.tabs{display:flex;background:#f1f1f3;border-radius:14px;padding:4px;margin-bottom:14px}
+.tab{flex:1;text-align:center;padding:10px;font-size:14px;font-weight:700;border-radius:11px;color:var(--muted);cursor:pointer;transition:.2s}
+.tab.on{background:#fff;color:var(--green);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+/* stars */
+.stars{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.stars span{font-size:36px;color:#ddd;cursor:pointer;transition:transform .15s,color .15s}
+.stars span.on{color:var(--gold);transform:scale(1.1)}
+/* sos */
+.sos{background:#d93025;color:#fff;border:none;border-radius:50%;width:140px;height:140px;font-size:26px;font-weight:900;display:block;margin:24px auto;box-shadow:0 0 0 14px rgba(217,48,37,.15),0 0 0 28px rgba(217,48,37,.08);cursor:pointer}
+/* nav bas */
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:96px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-start;padding-top:8px;z-index:200;transition:transform .3s}
+.bottom-nav.hide{transform:translateY(100%)}
+.nav-item{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:700;color:#9a9a9a;cursor:pointer;min-width:62px;position:relative;transition:color .2s}
+.nav-item .icon{font-size:22px;margin-bottom:2px;transition:transform .2s}
+.nav-item.active{color:var(--green)}
+.nav-item.active .icon{transform:translateY(-2px) scale(1.1)}
+.nav-item .dot{position:absolute;top:-2px;right:12px;width:9px;height:9px;background:#E5322D;border-radius:50%;border:2px solid #fff}
+.nav-fab{width:52px;height:52px;border-radius:50%;background:var(--orange);color:#111;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-18px;box-shadow:0 8px 18px rgba(255,210,0,.55);cursor:pointer;border:4px solid #fff}
+/* toast */
+.toast{position:absolute;top:64px;left:50%;transform:translate(-50%,-120px);background:#111;color:#fff;padding:12px 18px;border-radius:16px;font-size:13px;font-weight:600;z-index:500;transition:transform .35s cubic-bezier(.2,1.2,.4,1);max-width:86%;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+/* skeleton */
+.skel{background:linear-gradient(90deg,#eee 25%,#f7f7f7 50%,#eee 75%);background-size:200% 100%;animation:sk 1.1s infinite;border-radius:14px;height:110px;margin-bottom:12px}
+@keyframes sk{to{background-position:-200% 0}}
+/* hero */
+.hero{background:var(--green);color:#fff;padding:90px 24px 36px;border-radius:0 0 40px 40px;text-align:center;position:relative;overflow:hidden;box-shadow:0 5px 0 var(--gold)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::before{width:240px;height:240px;top:-80px;left:-80px}
+.hero::after{width:180px;height:180px;bottom:-60px;right:-40px}
+.hero .logo{font-size:13px;color:var(--gold);font-weight:800;letter-spacing:2px}
+.hero h2{font-size:30px;font-weight:800;line-height:1.15;margin:14px 0 10px;letter-spacing:-.8px}
+.hero p{font-size:14px;opacity:.85;line-height:1.5}
+.route-chip{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.12);padding:12px 18px;border-radius:16px;margin-top:20px;font-weight:800;font-size:13px}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty .big{font-size:48px;margin-bottom:8px}
+.footer-note{text-align:center;font-size:12px;color:#999;margin-top:16px}
+.link-s{color:var(--green);font-weight:700;cursor:pointer}
+.confirm-icon{width:80px;height:80px;background:var(--ok-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 14px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 100 100"><rect x="66" y="20" width="11" height="26" rx="2"/><path d="M8 52 L44 20 Q50 15 56 20 L92 52" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 54 L50 31 L76 54 V82 Q76 84 74 84 H58 V62 H42 V84 H26 Q24 84 24 82Z"/></symbol>
+<symbol id="i-road" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M43 0 H57 L98 100 H2Z" fill="currentColor"/><g fill="#fff"><path d="M49 4h2v8h-2zM48.5 20h3v10h-3zM47.5 40h5v14h-5zM46 66h8v22h-8z"/><path d="M41 0l1.6 0-33 100h-4zM59 0l-1.6 0 33 100h4z" opacity=".9"/></g></symbol>
+<symbol id="i-chat" viewBox="0 0 100 100"><path d="M64 24 A22 22 0 0 1 86 46 A22 22 0 0 1 72 66 L78 86 L54 76 H44 Z"/><path d="M30 12 H58 A18 18 0 0 1 76 30 V44 A18 18 0 0 1 58 62 H42 L18 74 L26 56 A18 18 0 0 1 12 44 V30 A18 18 0 0 1 30 12Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><path d="M30 12 H58 A18 18 0 0 1 76 30 V44 A18 18 0 0 1 58 62 H42 L18 74 L26 56 A18 18 0 0 1 12 44 V30 A18 18 0 0 1 30 12Z" fill="#fff" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><g fill="currentColor"><circle cx="30" cy="37" r="4.5"/><circle cx="44" cy="37" r="4.5"/><circle cx="58" cy="37" r="4.5"/></g></symbol>
+<symbol id="i-user" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="38" r="15"/><path d="M22 74 C26 61 36 55 42 54 C47 60 53 60 58 54 C64 55 74 61 78 74 C66 87 34 87 22 74Z"/></symbol>
+<symbol id="i-driver" viewBox="0 0 100 100"><path d="M26 28 Q50 6 74 28 L76 33 H24Z"/><circle cx="50" cy="20" r="3.5" fill="#fff"/><path d="M28 38 Q50 50 72 38 V42 Q50 54 28 42Z"/><path d="M34 46 H66 V54 Q50 70 34 54Z"/><path d="M20 80 L24 64 Q28 54 38 52 L50 62 L62 52 Q72 54 76 64 L80 80Z"/><path d="M26 66 Q50 48 74 66" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="24" cy="74" rx="9" ry="12"/><ellipse cx="76" cy="74" rx="9" ry="12"/><path d="M42 68 H58 L62 90 H38Z"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-docok" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M72 44 V28 A12 12 0 0 0 60 16 H28 A12 12 0 0 0 16 28 V72 A12 12 0 0 0 28 84 H44"/><path d="M30 28 H54 M30 42 H66 M30 54 H52 M30 66 H44"/><circle cx="72" cy="68" r="17"/><path d="M64 68 L70 74 L81 62"/></g></symbol>
+<symbol id="i-history" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 52 A27 27 0 1 0 31 31"/><path d="M25 27 V41 H39"/><path d="M50 34 V51 L62 61"/></g></symbol>
+<symbol id="i-sos" viewBox="0 0 100 100"><circle cx="58" cy="47" r="38" fill="#F93B57" stroke="#111" stroke-width="5"/><path d="M40 16 Q48 11 54 12" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="62" y="58" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="27" text-anchor="middle" fill="#111">SOS</text><path d="M9 33 Q4 43 15 59 Q31 84 58 93 Q70 95 75 86 L67 76 Q63 72 57 74 L52 76 Q41 70 31 57 Q27 50 29 45 L31 39 Q32 34 28 32 L20 22 Q12 24 9 33Z" fill="#4CD395" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M20 22 L28 12 Q34 10 38 16 L28 32Z M67 76 L76 68 Q81 70 84 76 L75 86Z" fill="#B9C5D1" stroke="#111" stroke-width="4" stroke-linejoin="round"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 100 100">
+<path d="M50 91 C50 91 21 63 21 42 A29 29 0 0 1 79 42 C79 63 50 91 50 91Z" fill="none" stroke="#FFD200" stroke-width="10" stroke-linejoin="round"/>
+<rect x="14" y="38" width="72" height="20" fill="#fff"/>
+<g fill="#000"><rect x="14" y="40" width="9" height="9"/><rect x="32" y="40" width="9" height="9"/><rect x="50" y="40" width="9" height="9"/><rect x="68" y="40" width="9" height="9"/>
+<rect x="23" y="49" width="9" height="9"/><rect x="41" y="49" width="9" height="9"/><rect x="59" y="49" width="9" height="9"/><rect x="77" y="49" width="9" height="9"/></g>
+</symbol></svg>
+<div class="stage" id="stage">
+<div class="iphone">
+<div class="bezel">
+<div class="viewport" id="vp">
+  <div class="island"><i></i></div>
+  <div class="statusbar" id="statusbar"><span id="clock">9:41</span><span class="sb-right">􀙇 5G <span class="battery"></span></span></div>
+  <div class="toast" id="toast"></div>
 
-    <div class="phone">
-        <!-- ÉCRAN 1 : ONBOARDING -->
-        <div id="screen-onboarding" class="screen active">
-            <div class="screen-header">
-                <a href="#" class="back-btn">←</a>
-                <div class="logo-top">TrajetPartagé</div>
-                <h1>TrajetPartagé</h1>
-                <p>Vos trajets, en toute simplicité.</p>
-            </div>
-            <div class="content">
-                <div class="onboarding-hero">
-                    <h2>Trouvez votre place.<br>Partagez la route.</h2>
-                    <p>Des trajets partagés entre Abidjan et ses environs, simplement.</p>
-                    <div class="route-chip">
-                        <span>GRAND-BASSAM</span>
-                        <span class="arrow">→</span>
-                        <span>COCODY</span>
-                    </div>
-                    <p class="footer-note">Économique • Pratique • Humain</p>
-                </div>
-                <button class="btn-secondary" onclick="show('screen-search')">Je cherche un trajet</button>
-                <button class="btn-secondary" onclick="show('screen-publish')">Je propose un trajet</button>
-                <button class="btn-primary" onclick="show('screen-login')">Continuer</button>
-                <p class="footer-note">Un trajet partagé, une expérience plus simple.</p>
-            </div>
-        </div>
-
-        <!-- ÉCRAN 2 : CONNEXION -->
-        <div id="screen-login" class="screen">
-            <div class="screen-header">
-                <a href="#" class="back-btn" onclick="show('screen-onboarding')">←</a>
-                <div class="logo-top">TrajetPartagé</div>
-                <h1>Se connecter</h1>
-                <p>Connectez-vous pour retrouver vos trajets.</p>
-            </div>
-            <div class="content">
-                <div class="input-group">
-                    <label>Numéro de téléphone</label>
-                    <input type="tel" class="input-field" placeholder="+225 07 00 00 00 00">
-                </div>
-                <div class="input-group">
-                    <label>Mot de passe</label>
-                    <input type="password" class="input-field" placeholder="Saisir votre mot de passe">
-                </div>
-                <p style="text-align: right; font-size: 13px; color: #0E4F3C; margin-bottom: 16px; cursor: pointer;">Mot de passe oublié ?</p>
-                <button class="btn-primary" onclick="show('screen-search')">Se connecter</button>
-                <div style="text-align: center; font-size: 14px; color: #666; margin: 16px 0 8px;">OU</div>
-                <button class="btn-secondary" onclick="show('screen-login')">Créer un compte</button>
-                <p class="link">Nouveau sur TrajetPartagé ? <a href="#" style="color:#0E4F3C; font-weight:600">Créer un compte</a></p>
-                <p style="font-size: 12px; color: #999; text-align: center; margin-top: 16px;">En continuant, vous acceptez nos conditions d'utilisation.</p>
-            </div>
-        </div>
-
-        <!-- ÉCRAN 3 : RECHERCHE / ACCUEIL PASSAGER -->
-        <div id="screen-search" class="screen">
-            <div class="screen-header">
-                <a href="#" class="back-btn">←</a>
-                <div class="logo-top">TrajetPartagé</div>
-                <h1>Où allez-vous ?</h1>
-                <p>Trouvez un trajet qui correspond à votre journée.</p>
-            </div>
-            <div class="content">
-                <div class="input-group">
-                    <label>Départ</label>
-                    <input type="text" class="input-field" value="Grand-Bassam" readonly>
-                </div>
-                <div class="input-group">
-                    <label>Arrivée</label>
-                    <input type="text" class="input-field" value="Cocody" readonly>
-                </div>
-                <div class="form-row">
-                    <div class="input-group">
-                        <label>Date</label>
-                        <input type="text" class="input-field" value="Aujourd'hui" readonly>
-                    </div>
-                    <div class="input-group">
-                        <label>Passagers</label>
-                        <input type="text" class="input-field" value="1" readonly>
-                    </div>
-                </div>
-                <button class="btn-primary" onclick="show('screen-results')">Rechercher un trajet</button>
-
-                <h2 class="section-title">Trajets fréquents</h2>
-                <div class="frequent-item" onclick="show('screen-results')">
-                    <div>
-                        <div class="frequent-route">Grand-Bassam → Cocody</div>
-                        <div class="frequent-time">Tous les jours • 07:00</div>
-                    </div>
-                    <span class="chevron">›</span>
-                </div>
-                <div class="frequent-item" onclick="show('screen-results')">
-                    <div>
-                        <div class="frequent-route">Marcory → Plateau</div>
-                        <div class="frequent-time">Lun. à ven. • 08:30</div>
-                    </div>
-                    <span class="chevron">›</span>
-                </div>
-                <div class="frequent-item" onclick="show('screen-results')">
-                    <div>
-                        <div class="frequent-route">Cocody → Grand-Bassam</div>
-                        <div class="frequent-time">Tous les jours • 18:00</div>
-                    </div>
-                    <span class="chevron">›</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ÉCRAN 4 : TRAJETS DISPONIBLES -->
-        <div id="screen-results" class="screen">
-            <div class="screen-header">
-                <a href="#" class="back-btn" onclick="show('screen-search')">←</a>
-                <div class="logo-top">TrajetPartagé</div>
-                <h1>Trajets disponibles</h1>
-                <p>Grand-Bassam → Cocody • Aujourd'hui</p>
-            </div>
-            <div class="content">
-                <p style="font-size: 13px; color: #666; margin-bottom: 12px;">3 trajets correspondent à votre recherche</p>
-
-                <div class="card" onclick="show('screen-details')">
-                    <div class="trip-item">
-                        <div class="trip-avatar">JM</div>
-                        <div class="trip-info">
-                            <div class="trip-name">Jean-Marc <span class="badge badge-verified">Vérifié</span></div>
-                            <div class="trip-meta">4,9 • 120 trajets • Membre depuis 2025</div>
-                        </div>
-                        <div class="trip-time">08:15</div>
-                    </div>
-                    <div style="margin-top: 10px;">
-                        <div class="trip-meta">• 2 places</div>
-                    </div>
-                    <div class="trip-price">2 000 FCFA</div>
-                    <div style="text-align: right; margin-top: 8px;">
-                        <span class="chevron" style="color:#0E4F3C">Voir le trajet ›</span>
-                    </div>
-                </div>
-
-                <div class="card" onclick="show('screen-details')">
-                    <div class="trip-item">
-                        <div class="trip-avatar">SP</div>
-                        <div class="trip-info">
-                            <div class="trip-name">Serge-Pacôme <span class="badge badge-verified">Vérifié</span></div>
-                            <div class="trip-meta">4,8 • 89 trajets • Membre depuis 2024</div>
-                        </div>
-                        <div class="trip-time">09:00</div>
-                    </div>
-                    <div style="margin-top: 10px;">
-                        <div class="trip-meta">• 3 places</div>
-                    </div>
-                    <div class="trip-price">2 500 FCFA</div>
-                    <div style="text-align: right; margin-top: 8px;">
-                        <span class="chevron" style="color:#0E4F3C">Voir le trajet ›</span>
-                    </div>
-                </div>
-
-                <div class="card" onclick="show('screen-details')">
-                    <div class="trip-item">
-                        <div class="trip-avatar">S</div>
-                        <div class="trip-info">
-                            <div class="trip-name">Sarah <span class="badge badge-verified">Vérifié</span></div>
-                            <div class="trip-meta">5,0 • 45 trajets • Membre depuis 2023</div>
-                        </div>
-                        <div class="trip-time">10:30</div>
-                    </div>
-                    <div style="margin-top: 10px;">
-                        <div class="trip-meta">• 1 place</div>
-                    </div>
-                    <div class="trip-price">1 800 FCFA</div>
-                    <div style="text-align: right; margin-top: 8px;">
-                        <span class="chevron" style="color:#0E4F3C">Voir le trajet ›</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ÉCRAN 5 : DÉTAILS DU TRAJET -->
-        <div id="screen-details" class="screen">
-            <div class="screen-header">
-                <a href="#" class="back-btn" onclick="show('screen-results')">←</a>
-                <div class="logo-top">TrajetPartagé</div>
-                <h1>Détails du trajet</h1>
-                <p>Vérifiez les informations avant de réserver.</p>
-            </div>
-            <div class="content">
-                <div class="card">
-                    <div class="trip-item" style="align-items: flex-start;">
-                        <div class="trip-avatar" style="background:#F3F4F6; color:#666;">JM</div>
-                        <div class="trip-info">
-                            <div class="trip-name">Jean-Marc <span class="badge badge-verified">Vérifié</span></div>
-                            <div class="trip-meta">4,9 • 28 avis</div>
-                        </div>
-                        <button class="btn-outline" style="padding:8px 14px; font-size:13px; margin-top:4px;">Contacter</button>
-                    </div>
-                </div>
-
-                <h2 class="section-title">Votre itinéraire</h2>
-                <div class="card-row">
-                    <span class="card-sub">08:15</span>
-                    <span class="card-title">Grand-Bassam</span>
-                </div>
-                <div style="border-bottom: 1px solid #F0F0F0; margin: 8px 0;"></div>
-                <div class="card-row">
-                    <span class="card-sub">09:10</span>
-                    <span class="card-title">Cocody — Angré</span>
-                </div>
-                <p style="font-size: 13px; color: #666; margin: 12px 0;">Durée estimée : 55 min</p>
-
-                <h2 class="section-title">Véhicule</h2>
-                <div class="card">
-                    <div class="card-row">
-                        <span class="card-sub">Toyota Corolla · Gris</span>
-                        <span class="card-title">Plaque : AB 1234 CI</span>
-                    </div>
-                </div>
-
-                <h2 class="section-title">Point de rendez-vous</h2>
-                <div class="card">
-                    <div style="background:#F3F4F6; border-radius:12px; height:80px; display:flex; align-items:center; justify-content:center; color:#999; font-size:14px;">[ Carte ]</div>
-                    <p style="font-size: 13px; color: #666; margin-top: 10px;">Station Shell — Grand-Bassam</p>
-                </div>
-
-                <div style="margin-top: 8px;">
-                    <div class="card-row" style="justify-content: space-between;">
-                        <span class="card-sub">Prix par place</span>
-                        <span class="price">2 000 FCFA</span>
-                    </div>
-                </div>
-
-                <button class="btn-primary" onclick="show('screen-payment')">Réserver cette place</button>
-                <button class="btn-secondary" style="margin-top: 8px;">Contacter le conducteur</button>
-            </div>
-        </div>
-
-        <!-- ÉCRAN 6 : PAIEMENT -->
-        <div id="screen-payment" class="screen">
-            <div class="screen-header">
-                <a href="#" class="back-btn" onclick="show('screen-details')">←</a>
-                <div class="logo-top">TrajetPartagé</div>
-                <h1>Finaliser le paiement</h1>
-                <p>Votre place est presque réservée.</p>
-            </div>
-            <div class="content">
-                <div class="card">
-                    <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-                        <span class="card-sub">Grand-Bassam → Cocody</span>
-                        <span class="card-title">Aujourd'hui • 08:15 • Jean-Marc</span>
-                    </div>
-                    <div class="card-row">
-                        <span class="card-sub">1 place</span>
-                        <span class="price">2 000 FCFA</span>
-                    </div>
-                </div>
-
-                <h2 class="section-title">Choisir un moyen de paiement</h2>
-
-                <div class="payment-method selected" onclick="selectPayment(this)">
-                    <input type="radio" name="payment" checked>
-                    <span class="payment-icon">W</span>
-                    <div class="payment-info">
-                        <div style="font-weight:700; color:#1a1a1a">Wave</div>
-                        <div style="font-size:12px; color:#666">Paiement instantané</div>
-                    </div>
-                </div>
-
-                <div class="payment-method" onclick="selectPayment(this)">
-                    <input type="radio" name="payment">
-                    <span class="payment-icon">OM</span>
-                    <div class="payment-info">
-                        <div style="font-weight:700; color:#1a1a1a">Orange Money</div>
-                        <div style="font-size:12px; color:#666">Validation par code</div>
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <label>Numéro Mobile Money</label>
-                    <input type="tel" class="input-field" value="+225 07 00 00 00 00">
-                </div>
-
-                <p style="font-size: 12px; color: #666; margin: 16px 0 4px;">Paiement sécurisé. Débit à la confirmation du conducteur.</p>
-
-                <div class="total-row">
-                    <span class="total-label">Total</span>
-                    <span class="price">2 000 FCFA</span>
-                </div>
-
-                <button class="btn-primary" onclick="show('screen-confirmation')">Payer 2 000 FCFA</button>
-            </div>
-        </div>
-
-        <!-- ÉCRAN 7 : TABLEAU DE BORD CONDUCTEUR -->
-        <div id="screen-driver" class="screen">
-            <div class="screen-header">
-                <a href="#" class="back-btn">←</a>
-                <div class="logo-top">TrajetPartagé</div>
-                <h1>Bonjour, Jean-Marc</h1>
-                <p>Prêt à partir votre prochain trajet ?</p>
-            </div>
-            <div class="content">
-                <div class="card" style="background:#F3F4F6;">
-                    <div class="card-row" style="margin-bottom:16px;">
-                        <div style="text-align:center; flex:1;">
-                            <div class="card-sub" style="font-size:12px;">Trajets publiés</div>
-                            <div style="font-size:24px; font-weight:800; color:#1a1a1a">12</div>
-                        </div>
-                        <div style="text-align:center; flex:1; border-left:1px solid #E0E0E0; border-right:1px solid #E0E0E0; padding-left:16px; padding-right:16px;">
-                            <div class="card-sub" style="font-size:12px;">Note moyenne</div>
-                            <div style="font-size:24px; font-weight:800; color:#D85B2E">4,9 <span style="font-size:16px;">★</span></div>
-                        </div>
-                    </div>
-                </div>
-
-                <h2 class="section-title">Mes trajets publiés</h2>
-
-                <div class="card">
-                    <div class="card-row">
-                        <span class="card-sub">Demain • 07:30</span>
-                        <span class="card-title">Grand-Bassam → Cocody</span>
-                    </div>
-                    <p style="font-size: 13px; color: #666; margin-top: 6px;">2 places restantes</p>
-                </div>
-
-                <div class="card">
-                    <div class="card-row">
-                        <span class="card-sub">Ven. 04 déc. • 08:00</span>
-                        <span class="card-title">Cocody → Plateau</span>
-                    </div>
-                    <p style="font-size: 13px; color: #999; margin-top: 6px;">Complet</p>
-                </div>
-
-                <button class="btn-primary" onclick="show('screen-publish')">+ Publier un trajet</button>
-            </div>
-        </div>
-
-        <!-- ÉCRAN 8 : PUBLIER UN TRAJET -->
-        <div id="screen-publish" class="screen">
-            <div class="screen-header">
-                <a href="#" class="back-btn" onclick="show('screen-driver')">←</a>
-                <div class="logo-top">TrajetPartagé</div>
-                <h1>Publier un trajet</h1>
-                <p>Proposez vos places en quelques étapes.</p>
-            </div>
-            <div class="content">
-                <div class="input-group">
-                    <label>Ville de départ</label>
-                    <input type="text" class="input-field" placeholder="Ex. Grand-Bassam">
-                </div>
-                <div class="input-group">
-                    <label>Destination</label>
-                    <input type="text" class="input-field" placeholder="Ex. Cocody, Abidjan">
-                </div>
-                <div class="form-row">
-                    <div class="input-group">
-                        <label>Date du départ</label>
-                        <input type="text" class="input-field" placeholder="JJ / MM / AAAA">
-                    </div>
-                    <div class="input-group">
-                        <label>Heure de départ</label>
-                        <input type="text" class="input-field" placeholder="Ex. 07:30">
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="input-group">
-                        <label>Nombre de places</label>
-                        <input type="text" class="input-field" placeholder="Ex. 3 places">
-                    </div>
-                    <div class="input-group">
-                        <label>Prix par passager</label>
-                        <input type="text" class="input-field" placeholder="Ex. 2 000 FCFA">
-                    </div>
-                </div>
-                <div class="input-group">
-                    <label>Point de rendez-vous</label>
-                    <input type="text" class="input-field" placeholder="Ex. Station Shell">
-                </div>
-                <div class="checkbox-row">
-                    <input type="checkbox" id="rule">
-                    <label for="rule">Je respecte la règle des 5 minutes de retard maximum</label>
-                </div>
-                <button class="btn-primary" onclick="show('screen-driver')">Publier mon trajet</button>
-            </div>
-        </div>
-
-        <!-- ÉCRAN 9 : MON PROFIL -->
-        <div id="screen-profile" class="screen">
-            <div class="screen-header">
-                <a href="#" class="back-btn">←</a>
-                <div class="logo-top">TrajetPartagé</div>
-                <h1>Mon profil</h1>
-                <p>Gérez vos informations et vos préférences.</p>
-            </div>
-            <div class="content">
-                <div class="card" style="background:#0E4F3C; color:#ffffff;">
-                    <div style="font-size:32px; font-weight:800; margin-bottom:4px;">MG</div>
-                    <div style="font-size:20px; font-weight:700; margin-bottom:2px;">Marc Guédé</div>
-                    <div style="font-size:12px; opacity:0.8;">Membre depuis 2026</div>
-                    <div style="margin-top:8px; font-size:16px; font-weight:700;">★ 4,9 / 5</div>
-                </div>
-
-                <div class="card">
-                    <div class="card-row" style="color:#1a1a1a;">
-                        <span>Mes informations</span>
-                        <span class="chevron">›</span>
-                    </div>
-                    <div style="font-size:12px; color:#666; margin-top:2px;">Téléphone, e-mail</div>
-                </div>
-
-                <div class="card">
-                    <div class="card-row" style="color:#1a1a1a;">
-                        <span>Mes évaluations</span>
-                        <span class="chevron">›</span>
-                    </div>
-                    <div style="font-size:12px; color:#666; margin-top:2px;">Avis reçus</div>
-                </div>
-
-                <div class="card">
-                    <div class="card-row" style="color:#1a1a1a;">
-                        <span>Historique</span>
-                        <span class="chevron">›</span>
-                    </div>
-                    <div style="font-size:12px; color:#666; margin-top:2px;">Trajets passés et réservations</div>
-                </div>
-
-                <div class="card">
-                    <div class="card-row" style="color:#1a1a1a;">
-                        <span>Aide & assistance</span>
-                        <span class="chevron">›</span>
-                    </div>
-                    <div style="font-size:12px; color:#666; margin-top:2px;">Nous contacter</div>
-                </div>
-
-                <p style="text-align:center; margin: 30px 0;">
-                    <a href="#" class="link-orange" style="font-size:14px; font-weight:600; color:#D85B2E; text-decoration:none;">Se déconnecter</a>
-                </p>
-            </div>
-        </div>
-
-        <!-- ÉCRAN 10 : CONFIRMATION -->
-        <div id="screen-confirmation" class="screen">
-            <div class="screen-header">
-                <a href="#" class="back-btn" onclick="show('screen-payment')">←</a>
-                <div class="logo-top">TrajetPartagé</div>
-                <h1>Confirmation</h1>
-                <p>Votre trajet est réservé.</p>
-            </div>
-            <div class="content" style="text-align:center; padding-top: 40px;">
-                <div class="confirm-icon">✅</div>
-                <div class="confirm-title">Réservation confirmée</div>
-                <div class="confirm-sub">Votre trajet Grand-Bassam → Cocody est réservé avec Jean-Marc.</div>
-
-                <div class="card" style="margin: 0 16px 24px; text-align:left;">
-                    <div class="card-row">
-                        <span class="card-sub">Départ</span>
-                        <span class="card-title">08:15</span>
-                    </div>
-                    <div style="border-bottom: 1px solid #F0F0F0; margin: 8px 0;"></div>
-                    <div class="card-row">
-                        <span class="card-sub">Point de RDV</span>
-                        <span class="card-title">Station Shell — Grand-Bassam</span>
-                    </div>
-                    <div style="border-bottom: 1px solid #F0F0F0; margin: 8px 0;"></div>
-                    <div class="card-row">
-                        <span class="card-sub">Paiement</span>
-                        <span class="card-title">2 000 FCFA via Wave ✅</span>
-                    </div>
-                </div>
-
-                <button class="btn-primary" onclick="show('screen-profile')">Voir mes trajets</button>
-                <button class="btn-secondary" style="margin-top: 8px;">Contacter le conducteur</button>
-            </div>
-        </div>
-
-        <!-- NAVIGATION BAS (visible sur tous les écrans sauf onboarding/connexion) -->
-        <div class="bottom-nav" id="bottom-nav">
-            <a href="#" class="nav-item active" onclick="show('screen-search'); setActiveNav(0);">
-                <div class="icon">🏠</div>
-                Accueil
-            </a>
-            <a href="#" class="nav-item" onclick="show('screen-results'); setActiveNav(1);">
-                <div class="icon">🚗</div>
-                Trajets
-            </a>
-            <a href="#" class="nav-item" onclick="show('screen-profile'); setActiveNav(2);">
-                <div class="icon">👤</div>
-                Profil
-            </a>
-        </div>
+  <!-- 1 ONBOARDING -->
+  <div id="screen-onboarding" class="screen active" data-bar="light" data-nav="off">
+    <div class="hero">
+      <svg class="hero-road"><use href="#i-road"/></svg>
+      <svg class="logo-big"><use href="#logo"/></svg><div class="wordmark">TRAJETPARTAGÉ</div>
+      <h2>Trouvez votre place.<br>Partagez la route.</h2>
+      <p>Des trajets partagés, vérifiés et sûrs entre Abidjan et ses environs.</p>
+      <div class="route-chip">GRAND-BASSAM <span>→</span> COCODY</div>
     </div>
+    <div class="content">
+      <ul class="check-list" style="margin-bottom:6px">
+        <li class="done"><span class="ic">✓</span><div>Conducteurs à l'identité vérifiée<small>CNI + selfie contrôlés</small></div></li>
+        <li class="done"><span class="ic">✓</span><div>Paiement Mobile Money sécurisé<small>Débit seulement à la confirmation</small></div></li>
+        <li class="done"><span class="ic">✓</span><div>Code de prise en charge<small>Vous montez avec le bon conducteur</small></div></li>
+      </ul>
+      <button class="btn-secondary" onclick="go('screen-search')"><span class="btn-label"><svg class="ic "><use href="#i-road"/></svg>Je cherche un trajet</span><span>›</span></button>
+      <button class="btn-secondary" onclick="go('screen-publish')"><span class="btn-label"><svg class="ic "><use href="#i-driver"/></svg>Je propose un trajet</span><span>›</span></button>
+      <button class="btn-primary" onclick="go('screen-login')">Continuer</button>
+      <p class="footer-note">Économique • Pratique • Humain</p>
+    </div>
+  </div>
 
-    <script>
-        function show(screenId) {
-            // Masquer tous les écrans
-            document.querySelectorAll('.screen').forEach(screen => {
-                screen.classList.remove('active');
-            });
-            // Afficher l'écran cible
-            document.getElementById(screenId).classList.add('active');
-            
-            // Remonter en haut de l'écran
-            const activeScreen = document.getElementById(screenId);
-            if (activeScreen) {
-                activeScreen.scrollTop = 0;
-            }
-        }
+  <!-- 2 CONNEXION -->
+  <div id="screen-login" class="screen" data-bar="light" data-nav="off">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Se connecter</h1><p>Retrouvez vos trajets et vos réservations.</p></div>
+    <div class="content">
+      <div class="input-group"><label>Numéro de téléphone</label><input id="loginPhone" type="tel" class="input-field" placeholder="+225 07 00 00 00 00"><div class="err-msg" id="loginErr">Entrez un numéro valide (10 chiffres).</div></div>
+      <div class="input-group"><label>Mot de passe</label><input type="password" class="input-field" placeholder="Votre mot de passe"></div>
+      <p style="text-align:right;font-size:13px;margin-bottom:6px" class="link-s" onclick="toast('Un code vous sera envoyé par SMS')">Mot de passe oublié ?</p>
+      <button class="btn-primary" onclick="doLogin()">Se connecter</button>
+      <p class="footer-note" style="margin:16px 0 4px">OU</p>
+      <button class="btn-secondary" onclick="go('screen-signup')">Créer un compte <span>›</span></button>
+      <p class="footer-note">En continuant, vous acceptez nos conditions d'utilisation.</p>
+    </div>
+  </div>
 
-        function setActiveNav(index) {
-            document.querySelectorAll('.nav-item').forEach((item, i) => {
-                item.classList.toggle('active', i === index);
-            });
-        }
+  <!-- 3 INSCRIPTION -->
+  <div id="screen-signup" class="screen" data-bar="light" data-nav="off">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Créer un compte</h1><p>Étape 1 sur 3 · Vos informations</p></div>
+    <div class="content">
+      <div class="input-group"><label>Nom complet</label><input class="input-field" placeholder="Ex. Marc Guédé"></div>
+      <div class="input-group"><label>Numéro de téléphone</label><input type="tel" class="input-field" placeholder="+225 07 00 00 00 00"></div>
+      <div class="input-group"><label>Je suis</label>
+        <div class="chips" id="roleChips"><div class="chip on" onclick="pick(this,'roleChips')"><svg class="ic sm"><use href="#i-user"/></svg> Passager</div><div class="chip" onclick="pick(this,'roleChips')"><svg class="ic sm"><use href="#i-driver"/></svg> Conducteur</div><div class="chip" onclick="pick(this,'roleChips')">Les deux</div></div></div>
+      <div class="input-group"><label>Mot de passe</label><input type="password" class="input-field" placeholder="8 caractères minimum"></div>
+      <button class="btn-primary" onclick="go('screen-otp')">Recevoir mon code SMS</button>
+    </div>
+  </div>
 
-        function selectPayment(element) {
-            document.querySelectorAll('.payment-method').forEach(item => {
-                item.classList.remove('selected');
-            });
-            element.classList.add('selected');
-            const radio = element.querySelector('input');
-            if (radio) radio.checked = true;
-        }
+  <!-- 4 OTP -->
+  <div id="screen-otp" class="screen" data-bar="light" data-nav="off">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Vérification</h1><p>Étape 2 sur 3 · Code envoyé par SMS</p></div>
+    <div class="content">
+      <p class="card-sub" style="text-align:center;margin-top:8px">Entrez le code à 4 chiffres envoyé au<br><b>+225 07 •• •• 00</b></p>
+      <div class="otp" id="otp"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>
+      <p class="footer-note">Renvoyer le code dans <b id="cd">30</b> s</p>
+      <button class="btn-primary" id="otpBtn" onclick="go('screen-verify')" disabled>Valider</button>
+    </div>
+  </div>
 
-        // Cacher la nav bas sur onboarding et connexion
-        function updateNavVisibility() {
-            const activeScreen = document.querySelector('.screen.active');
-            const nav = document.getElementById('bottom-nav');
-            if (activeScreen.id === 'screen-onboarding' || activeScreen.id === 'screen-login') {
-                nav.style.display = 'none';
-            } else {
-                nav.style.display = 'flex';
-            }
-        }
+  <!-- 5 VÉRIFICATION IDENTITÉ (authenticité) -->
+  <div id="screen-verify" class="screen" data-bar="light" data-nav="off">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Prouvez que c'est bien vous</h1><p>Étape 3 sur 3 · Une communauté de confiance</p></div>
+    <div class="content">
+      <div class="trust"><div class="ring" id="vRing" style="--p:25%"><b id="vPct">25%</b></div><div><div style="font-weight:800;font-size:16px">Niveau de confiance</div><div style="font-size:12px;opacity:.85;margin-top:2px">Plus vous êtes vérifié, plus on vous choisit.</div></div></div>
+      <ul class="check-list" id="vList" style="margin-top:8px">
+        <li class="done"><span class="ic">✓</span><div>Téléphone<small>Vérifié par SMS</small></div></li>
+        <li data-k="id"><span class="ic">🪪</span><div>Pièce d'identité<small>CNI ou passeport</small></div><span class="go" onclick="verifyStep(this)">Scanner</span></li>
+        <li data-k="selfie"><span class="ic">🤳</span><div>Selfie de contrôle<small>Comparé à votre pièce</small></div><span class="go" onclick="verifyStep(this)">Prendre</span></li>
+        <li data-k="permis"><span class="ic">🚗</span><div>Permis + carte grise<small>Conducteurs uniquement</small></div><span class="go" onclick="verifyStep(this)">Ajouter</span></li>
+      </ul>
+      <button class="btn-primary btn-green" onclick="go('screen-search',true)">Terminer</button>
+      <p class="footer-note" style="cursor:pointer" onclick="go('screen-search',true)">Plus tard — je vérifierai avant ma première réservation</p>
+    </div>
+  </div>
 
-        // Observer simple pour cacher/afficher la nav
-        const screens = document.querySelectorAll('.screen');
-        screens.forEach(screen => {
-            screen.addEventListener('animationstart', updateNavVisibility);
-        });
-        // Appel initial
-        updateNavVisibility();
-    </script>
+  <!-- 6 RECHERCHE -->
+  <div id="screen-search" class="screen" data-bar="light" data-nav="on" data-tab="0">
+    <div class="screen-header"><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1 style="margin-top:0" id="hello">Où allez-vous ?</h1><p>Trouvez un trajet qui correspond à votre journée.</p></div>
+    <div class="content">
+      <div class="map" style="height:150px;margin-bottom:16px"><iframe id="mapSearch" title="Carte de l'itinéraire" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-chip">📍 Votre itinéraire</div></div>
+      <div style="position:relative">
+        <div class="input-group"><label>Départ</label><input id="from" class="input-field" value="Grand-Bassam" onchange="refreshMaps()"></div>
+        <div class="input-group"><label>Arrivée</label><input id="to" class="input-field" value="Cocody" onchange="refreshMaps()"></div>
+        <button class="swap" id="swapBtn" onclick="swapRoute()">⇅</button>
+      </div>
+      <div class="input-group"><label>Quand ?</label>
+        <div class="chips" id="dateChips"><div class="chip on" onclick="pick(this,'dateChips')">Aujourd'hui</div><div class="chip" onclick="pick(this,'dateChips')">Demain</div><div class="chip" onclick="pick(this,'dateChips')">Mer. 02</div><div class="chip" onclick="pick(this,'dateChips')">Jeu. 03</div></div></div>
+      <div class="card static" style="display:flex;justify-content:space-between;align-items:center"><div><div class="card-title">Passagers</div><div class="card-sub">Nombre de places</div></div><div class="stepper"><button onclick="pax(-1)">−</button><span id="pax">1</span><button onclick="pax(1)">+</button></div></div>
+      <button class="btn-primary" onclick="search()">Rechercher un trajet</button>
+      <h2 class="section-title">Réserver en un geste</h2>
+      <div class="card" onclick="quick('Grand-Bassam','Cocody')"><div class="card-row"><div><div class="card-title">Grand-Bassam → Cocody</div><div class="card-sub">Tous les jours • 07:00 · dès 1 800 FCFA</div></div><span class="card-sub">⚡ ›</span></div></div>
+      <div class="card" onclick="quick('Marcory','Plateau')"><div class="card-row"><div><div class="card-title">Marcory → Plateau</div><div class="card-sub">Lun. à ven. • 08:30 · dès 1 000 FCFA</div></div><span class="card-sub">⚡ ›</span></div></div>
+      <div class="card" onclick="quick('Cocody','Grand-Bassam')"><div class="card-row"><div><div class="card-title">Cocody → Grand-Bassam</div><div class="card-sub">Tous les jours • 18:00 · dès 2 000 FCFA</div></div><span class="card-sub">⚡ ›</span></div></div>
+    </div>
+  </div>
+
+  <!-- 7 RÉSULTATS -->
+  <div id="screen-results" class="screen" data-bar="light" data-nav="on" data-tab="1">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Trajets disponibles</h1><p id="resSub">Grand-Bassam → Cocody • Aujourd'hui</p></div>
+    <div class="content">
+      <div class="chips" id="sortChips" style="margin-bottom:12px"><div class="chip on" onclick="sortTrips(this,'time')">⏱ Plus tôt</div><div class="chip" onclick="sortTrips(this,'price')">💰 Moins cher</div><div class="chip" onclick="sortTrips(this,'rate')">⭐ Mieux noté</div></div>
+      <div id="skeleton" style="display:none"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+      <div id="tripList"></div>
+    </div>
+  </div>
+
+  <!-- 8 DÉTAILS -->
+  <div id="screen-details" class="screen" data-bar="light" data-nav="on" data-tab="1">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Détails du trajet</h1><p>Vérifiez les informations avant de réserver.</p></div>
+    <div class="content">
+      <div class="card static"><div class="trip-top"><div class="avatar" id="dAv">JM<span class="tick">✓</span></div><div class="trip-info"><div class="trip-name"><span id="dName">Jean-Marc</span> <span class="badge badge-verified">Identité vérifiée</span></div><div class="trip-meta" id="dMeta">4,9 ★ • 28 avis</div></div><button class="btn-outline" onclick="go('screen-chat')"><svg class="ic sm"><use href="#i-chat"/></svg></button></div>
+        <div class="chips" style="margin-top:12px"><span class="badge badge-verified" style="margin:0">🪪 CNI</span><span class="badge badge-verified" style="margin:0">🚗 Permis</span><span class="badge badge-verified" style="margin:0">📱 Téléphone</span><span class="badge badge-pro" style="margin:0">⭐ Super conducteur</span></div></div>
+      <h2 class="section-title">Itinéraire</h2>
+      <div class="card static">
+        <div class="card-row"><span class="card-sub" id="dT1">08:15</span><span class="card-title" id="dFrom">Grand-Bassam</span></div>
+        <div style="border-left:2px dashed #cde; margin:2px 0 2px 24px;height:18px"></div>
+        <div class="card-row"><span class="card-sub" id="dT2">09:10</span><span class="card-title">Cocody — Angré</span></div>
+        <p class="card-sub">Durée estimée : 55 min · 38 km</p></div>
+      <h2 class="section-title">Véhicule</h2>
+      <div class="card static"><div class="card-row"><span class="card-sub">Toyota Corolla · Gris</span><span class="card-title">AB 1234 CI</span></div><p class="card-sub">✓ Plaque contrôlée sur la carte grise</p></div>
+      <h2 class="section-title">Point de rendez-vous</h2>
+      <div class="map" style="height:170px"><iframe id="mapDetail" title="Point de rendez-vous" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-chip">📍 Point de RDV</div></div>
+      <p class="card-sub" style="margin-top:8px">📍 Station Shell — Grand-Bassam</p>
+      <h2 class="section-title">Avis récents</h2>
+      <div class="card static"><div class="card-row"><b>Aïcha</b><span style="color:#e0a800">★★★★★</span></div><p class="card-sub">Ponctuel, voiture propre, conduite très calme.</p></div>
+      <div class="card static"><div class="card-row"><b>Koffi</b><span style="color:#e0a800">★★★★★</span></div><p class="card-sub">Je réserve à chaque fois, super trajet.</p></div>
+      <div class="total-row"><span class="card-sub">Prix par place</span><span class="price" id="dPrice">2 000 FCFA</span></div>
+      <button class="btn-primary" onclick="go('screen-payment')">Réserver cette place</button>
+      <button class="btn-secondary" onclick="go('screen-chat')"><span class="btn-label"><svg class="ic "><use href="#i-chat"/></svg>Contacter le conducteur</span></button>
+    </div>
+  </div>
+
+  <!-- 9 PAIEMENT -->
+  <div id="screen-payment" class="screen" data-bar="light" data-nav="off">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Finaliser le paiement</h1><p>Votre place est presque réservée.</p></div>
+    <div class="content">
+      <div class="card static"><div class="card-row"><span class="card-sub" id="pRoute">Grand-Bassam → Cocody</span></div><div class="card-row"><span class="card-title" id="pWho">Aujourd'hui • 08:15 • Jean-Marc</span></div><div class="card-row"><span class="card-sub" id="pPax">1 place</span><span class="price" id="pPrice">2 000 FCFA</span></div></div>
+      <h2 class="section-title">Moyen de paiement</h2>
+      <div class="payment-method selected" onclick="selPay(this,'Wave')"><div class="pay-logo" style="background:#1dc8ff">W</div><div><b>Wave</b><div class="card-sub">Paiement instantané</div></div><span class="radio"></span></div>
+      <div class="payment-method" onclick="selPay(this,'Orange Money')"><div class="pay-logo" style="background:#ff7900">OM</div><div><b>Orange Money</b><div class="card-sub">Validation par code</div></div><span class="radio"></span></div>
+      <div class="payment-method" onclick="selPay(this,'MTN MoMo')"><div class="pay-logo" style="background:#ffcc00;color:#111">MTN</div><div><b>MTN MoMo</b><div class="card-sub">Validation par code</div></div><span class="radio"></span></div>
+      <div class="input-group" style="margin-top:14px"><label>Numéro Mobile Money</label><input type="tel" class="input-field" value="+225 07 00 00 00 00"></div>
+      <div class="card static" style="background:var(--green-soft);border-color:#F0DC80"><p style="font-size:13px;color:var(--green)">🔒 <b>Paiement protégé.</b> Vous n'êtes débité qu'à la confirmation du conducteur. Annulation gratuite jusqu'à 1 h avant le départ.</p></div>
+      <div class="total-row"><span class="card-sub">Total</span><span class="price" id="pTotal">2 000 FCFA</span></div>
+      <button class="btn-primary" id="payBtn" onclick="pay()">Payer 2 000 FCFA</button>
+    </div>
+  </div>
+
+  <!-- 10 CONFIRMATION + PIN -->
+  <div id="screen-confirmation" class="screen" data-bar="light" data-nav="on" data-tab="1">
+    <div class="screen-header" style="padding-bottom:28px"><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Réservation confirmée</h1><p>Le conducteur a été prévenu.</p></div>
+    <div class="content" style="text-align:center">
+      <div class="confirm-icon"><svg class="ic" style="width:44px;height:44px;color:var(--ok)"><use href="#i-docok"/></svg></div>
+      <div class="card-title" style="font-size:19px">Votre place est réservée</div>
+      <p class="card-sub" id="cSub">Grand-Bassam → Cocody avec Jean-Marc</p>
+      <div class="card static" style="margin-top:18px;text-align:left">
+        <div class="card-title" style="text-align:center">🔐 Code de prise en charge</div>
+        <div class="pin-box" id="pin"></div>
+        <p class="card-sub" style="text-align:center">Donnez ce code au conducteur à la montée. Il confirme que vous êtes le bon passager.</p></div>
+      <div class="card static" style="text-align:left">
+        <div class="card-row"><span class="card-sub">Départ</span><span class="card-title" id="cT">08:15</span></div>
+        <div class="card-row"><span class="card-sub">Rendez-vous</span><span class="card-title">Station Shell</span></div>
+        <div class="card-row"><span class="card-sub">Paiement</span><span class="card-title" id="cPay">Wave ✅</span></div></div>
+      <button class="btn-primary" onclick="go('screen-track')">📍 Suivre mon trajet</button>
+      <button class="btn-secondary" onclick="go('screen-trips',true)">Voir mes trajets <span>›</span></button>
+    </div>
+  </div>
+
+  <!-- 11 SUIVI EN DIRECT -->
+  <div id="screen-track" class="screen" data-bar="light" data-nav="off">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top">EN DIRECT</div><h1>Votre conducteur arrive</h1><p id="eta">Arrivée estimée dans 4 min</p></div>
+    <div class="content">
+      <div class="map" style="height:250px"><iframe id="mapTrack" title="Suivi du trajet" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-chip">🚗 Jean-Marc · arrive dans 4 min</div></div>
+      <div class="card static" style="margin-top:14px"><div class="trip-top"><div class="avatar">JM<span class="tick">✓</span></div><div class="trip-info"><div class="trip-name">Jean-Marc</div><div class="trip-meta">Toyota Corolla grise · AB 1234 CI</div></div><button class="btn-outline" onclick="toast('Appel en cours…')">📞</button></div></div>
+      <div class="card static" style="text-align:center"><div class="card-sub">Votre code de prise en charge</div><div style="font-size:34px;font-weight:800;letter-spacing:8px;color:var(--green)" id="pin2">4 8 2 7</div></div>
+      <button class="btn-primary btn-green" onclick="go('screen-rate')">J'ai terminé mon trajet</button>
+      <button class="btn-secondary" onclick="go('screen-sos')" style="color:#d93025"><span class="btn-label"><svg class="ic "><use href="#i-sos"/></svg>Sécurité & SOS</span><span>›</span></button>
+    </div>
+  </div>
+
+  <!-- 12 MES TRAJETS -->
+  <div id="screen-trips" class="screen" data-bar="light" data-nav="on" data-tab="1">
+    <div class="screen-header"><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1 style="margin-top:0">Mes trajets</h1><p>Réservations à venir et historique.</p></div>
+    <div class="content">
+      <div class="tabs"><div class="tab on" id="tUp" onclick="tabTrips('up')">À venir</div><div class="tab" id="tPast" onclick="tabTrips('past')"><svg class="ic "><use href="#i-history"/></svg>Passés</div></div>
+      <div id="tripsUp"></div>
+      <div id="tripsPast" style="display:none">
+        <div class="card" onclick="go('screen-rate')"><div class="card-row"><span class="card-sub">Lun. 30 nov. • 07:00</span><span class="price">2 000 F</span></div><div class="card-title">Grand-Bassam → Cocody</div><p class="card-sub">avec Serge-Pacôme · <span class="link-s">Laisser un avis</span></p></div>
+        <div class="card" onclick="go('screen-rate')"><div class="card-row"><span class="card-sub">Ven. 27 nov. • 18:00</span><span class="price">1 800 F</span></div><div class="card-title">Cocody → Grand-Bassam</div><p class="card-sub">avec Sarah · ★★★★★</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13 CHAT -->
+  <div id="screen-chat" class="screen" data-bar="light" data-nav="off" style="padding-bottom:150px">
+    <div class="screen-header" style="padding-bottom:16px"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Jean-Marc <span class="badge badge-verified" style="font-size:10px">✓ Vérifié</span></h1><p>Répond en général en moins de 5 min</p></div>
+    <div class="content"><div class="chat" id="chat"><div class="bubble in">Bonjour ! Je pars bien à 08:15 de la station Shell 👍</div><div class="bubble out">Parfait, j'arrive dans 5 minutes.</div></div>
+      <div class="chips" style="margin-top:10px"><div class="chip" onclick="say('Je suis arrivé 📍')">Je suis arrivé 📍</div><div class="chip" onclick="say('J\'ai 5 min de retard')">5 min de retard</div><div class="chip" onclick="say('Merci !')">Merci !</div></div></div>
+    <div class="chat-input"><input id="chatIn" placeholder="Écrire un message…" onkeydown="if(event.key==='Enter')say()"><button onclick="say()">➤</button></div>
+  </div>
+
+  <!-- 14 MESSAGES (liste) -->
+  <div id="screen-messages" class="screen" data-bar="light" data-nav="on" data-tab="3">
+    <div class="screen-header"><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1 style="margin-top:0">Messages</h1><p>Échangez avec vos conducteurs et passagers.</p></div>
+    <div class="content">
+      <div class="card" onclick="go('screen-chat')"><div class="trip-top"><div class="avatar">JM<span class="tick">✓</span></div><div class="trip-info"><div class="trip-name">Jean-Marc</div><div class="trip-meta">Parfait, j'arrive dans 5 minutes.</div></div><span class="badge badge-warn" style="background:var(--gold);color:#111">1</span></div></div>
+      <div class="card" onclick="go('screen-chat')"><div class="trip-top"><div class="avatar">SP<span class="tick">✓</span></div><div class="trip-info"><div class="trip-name">Serge-Pacôme</div><div class="trip-meta">Merci pour le trajet !</div></div></div></div>
+    </div>
+  </div>
+
+  <!-- 15 NOTER -->
+  <div id="screen-rate" class="screen" data-bar="light" data-nav="off">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Comment s'est passé le trajet ?</h1><p>Votre avis garde la communauté fiable.</p></div>
+    <div class="content" style="text-align:center">
+      <div class="avatar" style="width:76px;height:76px;font-size:26px;margin:14px auto 6px">JM<span class="tick">✓</span></div><div class="card-title">Jean-Marc</div>
+      <div class="stars" id="stars"><span onclick="stars(1)">★</span><span onclick="stars(2)">★</span><span onclick="stars(3)">★</span><span onclick="stars(4)">★</span><span onclick="stars(5)">★</span></div>
+      <div class="chips" id="tags" style="justify-content:center;flex-wrap:wrap"><div class="chip" onclick="this.classList.toggle('on')">⏰ Ponctuel</div><div class="chip" onclick="this.classList.toggle('on')">🧼 Voiture propre</div><div class="chip" onclick="this.classList.toggle('on')">😊 Sympa</div><div class="chip" onclick="this.classList.toggle('on')">🛡 Conduite sûre</div></div>
+      <textarea class="input-field" rows="3" placeholder="Un commentaire (optionnel)" style="margin-top:14px"></textarea>
+      <button class="btn-primary" onclick="toast('Merci pour votre avis ⭐');go('screen-search',true)">Envoyer mon avis</button>
+      <p class="footer-note" style="cursor:pointer" onclick="go('screen-sos')">Un problème pendant le trajet ? <span class="link-s">Signaler</span></p>
+    </div>
+  </div>
+
+  <!-- 16 SOS -->
+  <div id="screen-sos" class="screen" data-bar="light" data-nav="off">
+    <div class="screen-header" style="background:#b3261e"><button class="back-btn" onclick="back()">←</button><div class="logo-top" style="color:#fff">SÉCURITÉ</div><h1>Besoin d'aide ?</h1><p>Nous sommes là, à chaque trajet.</p></div>
+    <div class="content">
+      <button class="sos" onclick="toast('🚨 Alerte envoyée à vos contacts et au support')" aria-label="SOS"><svg class="ic "><use href="#i-sos"/></svg></button>
+      <p class="card-sub" style="text-align:center">Appuyez en cas de danger : votre position est partagée en direct avec vos proches.</p>
+      <button class="btn-secondary" onclick="toast('Trajet partagé avec vos proches')">📤 Partager mon trajet en direct <span>›</span></button>
+      <button class="btn-secondary" onclick="toast('Appel au 111 (Police secours)')">📞 Appeler la police (111) <span>›</span></button>
+      <button class="btn-secondary" onclick="toast('Signalement envoyé')">🚩 Signaler un conducteur <span>›</span></button>
+    </div>
+  </div>
+
+  <!-- 17 PUBLIER -->
+  <div id="screen-publish" class="screen" data-bar="light" data-nav="on" data-tab="2">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Publier un trajet</h1><p>Proposez vos places en quelques étapes.</p></div>
+    <div class="content">
+      <div class="form-row"><div class="input-group"><label>Départ</label><input id="pFrom" class="input-field" placeholder="Grand-Bassam" oninput="sum()" onchange="refreshPub()"></div><div class="input-group"><label>Destination</label><input id="pTo" class="input-field" placeholder="Cocody" oninput="sum()" onchange="refreshPub()"></div></div>
+      <div class="form-row"><div class="input-group"><label>Date</label><input class="input-field" placeholder="JJ/MM/AAAA"></div><div class="input-group"><label>Heure</label><input id="pTime" class="input-field" placeholder="07:30" oninput="sum()"></div></div>
+      <div class="map" style="height:150px;margin-bottom:14px"><iframe id="mapPub" title="Aperçu de l'itinéraire" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-chip">🗺 Aperçu du trajet</div></div>
+      <div class="card static"><div class="card-row"><div><div class="card-title">Places proposées</div><div class="card-sub">Hors conducteur</div></div><div class="stepper"><button onclick="seats(-1)">−</button><span id="seats">3</span><button onclick="seats(1)">+</button></div></div></div>
+      <div class="input-group"><label>Prix par passager (FCFA)</label><input id="pPriceIn" class="input-field" inputmode="numeric" value="2000" oninput="sum()"><p class="card-sub" style="margin-top:6px">💡 Prix conseillé pour ce trajet : <b>1 800 – 2 500 FCFA</b></p></div>
+      <div class="input-group"><label>Point de rendez-vous</label><input class="input-field" placeholder="Ex. Station Shell"></div>
+      <div class="card static" style="background:var(--green-soft);border-color:#F0DC80"><div class="card-sub">Gain estimé si complet</div><div class="price" id="gain" style="font-size:22px">6 000 FCFA</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;margin:14px 0"><input type="checkbox" id="rule" style="margin-top:3px" onchange="document.getElementById('pubBtn').disabled=!this.checked"><label for="rule" style="font-size:14px;color:#444;line-height:1.4">Je m'engage à respecter les 5 minutes de retard maximum et à vérifier le code de chaque passager.</label></div>
+      <button class="btn-primary" id="pubBtn" onclick="toast('Trajet publié ✅');go('screen-driver',true)" disabled>Publier mon trajet</button>
+    </div>
+  </div>
+
+  <!-- 18 TABLEAU DE BORD CONDUCTEUR -->
+  <div id="screen-driver" class="screen" data-bar="light" data-nav="on" data-tab="2">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1><svg class="ic" style="width:30px;height:30px;vertical-align:-6px;margin-right:8px;color:var(--gold)"><use href="#i-driver"/></svg>Bonjour, Jean-Marc</h1><p>Prêt à partir sur votre prochain trajet ?</p></div>
+    <div class="content">
+      <div class="card static" style="display:flex;text-align:center">
+        <div style="flex:1"><div class="card-sub">Trajets publiés</div><div style="font-size:26px;font-weight:800">12</div></div>
+        <div style="flex:1;border-left:1px solid #eee;border-right:1px solid #eee"><div class="card-sub">Note</div><div style="font-size:26px;font-weight:800;color:var(--amber)">4,9 ★</div></div>
+        <div style="flex:1"><div class="card-sub">Gains (mois)</div><div style="font-size:20px;font-weight:800;color:var(--green);margin-top:4px">84 000 F</div></div></div>
+      <h2 class="section-title">Demandes de réservation</h2>
+      <div class="card static"><div class="trip-top"><div class="avatar">AK<span class="tick">✓</span></div><div class="trip-info"><div class="trip-name">Aïcha K.</div><div class="trip-meta">1 place · 4,8 ★ · Vérifiée</div></div></div>
+        <div style="display:flex;gap:8px;margin-top:12px"><button class="btn-outline" style="flex:1" onclick="this.parentNode.parentNode.remove();toast('Réservation refusée')">Refuser</button><button class="btn-primary" style="flex:1;margin:0;padding:10px" onclick="this.parentNode.parentNode.remove();toast('Passager accepté ✅')">Accepter</button></div></div>
+      <h2 class="section-title">Mes trajets publiés</h2>
+      <div class="card static"><div class="card-row"><span class="card-sub">Demain • 07:30</span><span class="card-title">Grand-Bassam → Cocody</span></div><p class="card-sub">2 places restantes</p></div>
+      <div class="card static"><div class="card-row"><span class="card-sub">Ven. 04 déc. • 08:00</span><span class="card-title">Cocody → Plateau</span></div><p class="card-sub" style="color:#999">Complet</p></div>
+      <button class="btn-primary" onclick="go('screen-publish')">+ Publier un trajet</button>
+      <button class="btn-secondary" onclick="go('screen-scan')">🔐 Vérifier le code d'un passager <span>›</span></button>
+    </div>
+  </div>
+
+  <!-- 19 SCAN CODE (conducteur) -->
+  <div id="screen-scan" class="screen" data-bar="light" data-nav="off">
+    <div class="screen-header"><button class="back-btn" onclick="back()">←</button><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1>Code du passager</h1><p>Saisissez le code à 4 chiffres affiché sur son téléphone.</p></div>
+    <div class="content"><div class="otp" id="otp2"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>
+      <button class="btn-primary btn-green" onclick="toast('✅ Passager confirmé : Aïcha K.');back()">Confirmer la prise en charge</button></div>
+  </div>
+
+  <!-- 20 PROFIL -->
+  <div id="screen-profile" class="screen" data-bar="light" data-nav="on" data-tab="4">
+    <div class="screen-header"><div class="logo-top"><svg class="lg"><use href="#logo"/></svg></div><h1 style="margin-top:0">Mon profil</h1><p>Gérez vos informations et votre confiance.</p></div>
+    <div class="content">
+      <div class="trust" style="margin-bottom:14px"><div class="ring" style="--p:75%"><b><svg class="ic" style="width:32px;height:32px;color:#fff"><use href="#i-user"/></svg></b></div><div><div style="font-size:19px;font-weight:800">Marc Guédé</div><div style="font-size:12px;opacity:.85">Membre depuis 2026 · ★ 4,9 / 5</div><div style="font-size:12px;margin-top:4px;color:var(--gold);font-weight:700">Profil presque complet</div></div></div>
+      <div class="card" onclick="go('screen-verify')"><div class="card-row"><b><svg class="ic sm"><use href="#i-docok"/></svg> Vérification d'identité</b><span class="card-sub">1/3 ›</span></div><div class="card-sub">Complétez pour débloquer le badge « Vérifié »</div></div>
+      <div class="card" onclick="go('screen-driver')"><div class="card-row"><b><svg class="ic sm"><use href="#i-driver"/></svg> Passer en mode conducteur</b><span class="card-sub">›</span></div><div class="card-sub">Publiez vos trajets et gagnez de l'argent</div></div>
+      <div class="card" onclick="go('screen-trips',true)"><div class="card-row"><b><svg class="ic sm"><use href="#i-history"/></svg> Historique</b><span class="card-sub">›</span></div><div class="card-sub">Trajets passés et réservations</div></div>
+      <div class="card" onclick="toast('Avis reçus : 28')"><div class="card-row"><b>⭐ Mes évaluations</b><span class="card-sub">›</span></div><div class="card-sub">Avis reçus</div></div>
+      <div class="card" onclick="go('screen-sos')"><div class="card-row"><b><svg class="ic sm"><use href="#i-sos"/></svg> Sécurité & contacts d'urgence</b><span class="card-sub">›</span></div><div class="card-sub">Partage de trajet, SOS</div></div>
+      <div class="card" onclick="toast('Support disponible 7j/7')"><div class="card-row"><b><svg class="ic sm"><use href="#i-chat"/></svg> Aide & assistance</b><span class="card-sub">›</span></div><div class="card-sub">Nous contacter</div></div>
+      <p style="text-align:center;margin:24px 0"><a class="link-s" style="color:var(--amber)" onclick="go('screen-onboarding',true)">Se déconnecter</a></p>
+    </div>
+  </div>
+
+  <!-- NAV BAS -->
+  <div class="bottom-nav hide" id="bottom-nav">
+    <div class="nav-item active" onclick="go('screen-search',true)"><div class="icon"><svg class="ic "><use href="#i-home"/></svg></div>Accueil</div>
+    <div class="nav-item" onclick="go('screen-trips',true)"><div class="icon"><svg class="ic "><use href="#i-road"/></svg></div>Trajets</div>
+    <div class="nav-item" onclick="go('screen-publish',true)"><div class="nav-fab">+</div></div>
+    <div class="nav-item" onclick="go('screen-messages',true)"><div class="icon"><svg class="ic "><use href="#i-chat"/></svg></div>Messages<span class="dot"></span></div>
+    <div class="nav-item" onclick="go('screen-profile',true)"><div class="icon"><svg class="ic "><use href="#i-user"/></svg></div>Profil</div>
+  </div>
+  <div class="home-indicator" id="homeInd"></div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let history=['screen-onboarding'];
+const TRIPS=[
+  {n:'Jean-Marc',i:'JM',r:4.9,c:120,y:2025,t:'08:15',tt:'09:10',p:2000,s:2},
+  {n:'Serge-Pacôme',i:'SP',r:4.8,c:89,y:2024,t:'09:00',tt:'09:55',p:2500,s:3},
+  {n:'Sarah',i:'S',r:5.0,c:45,y:2023,t:'10:30',tt:'11:25',p:1800,s:1}
+];
+let sel=TRIPS[0],paxN=1,payM='Wave',booked=null;
+
+/* horloge */
+function tick(){const d=new Date();$('clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+tick();setInterval(tick,20000);
+
+/* échelle du téléphone */
+function fit(){const s=Math.min(1,(innerHeight-20)/900,(innerWidth-10)/430);$('stage').style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+/* navigation */
+function show(id,anim){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=$(id);el.classList.add('active');el.scrollTop=0;
+  const nav=$('bottom-nav');nav.classList.toggle('hide',el.dataset.nav!=='on');
+  if(el.dataset.tab!==undefined)setNav(+el.dataset.tab);
+  const hdr=el.querySelector('.screen-header,.hero');
+  $('statusbar').classList.toggle('dark',!hdr);
+  if(id==='screen-confirmation')makePin();
+}
+function go(id,reset){
+  if(reset)history=[id];else if(history[history.length-1]!==id)history.push(id);
+  show(id);
+}
+function back(){if(history.length>1)history.pop();show(history[history.length-1])}
+function setNav(i){document.querySelectorAll('.nav-item').forEach((n,k)=>{const map=[0,1,-1,3,4];n.classList.toggle('active',map[k]===i)})}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+function pick(el,gid){document.querySelectorAll('#'+gid+' .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on')}
+
+/* connexion */
+function doLogin(){
+  const v=$('loginPhone').value.replace(/\D/g,'');
+  const bad=v.length<10;
+  $('loginPhone').classList.toggle('err',bad);$('loginErr').classList.toggle('show',bad);
+  if(bad)return;
+  toast('Bienvenue 👋');go('screen-search',true);
+}
+/* OTP */
+document.querySelectorAll('#otp input,#otp2 input').forEach((inp,i,all)=>{
+  inp.addEventListener('input',()=>{
+    inp.value=inp.value.replace(/\D/g,'');
+    const grp=[...inp.parentNode.children];const k=grp.indexOf(inp);
+    if(inp.value&&grp[k+1])grp[k+1].focus();
+    if(inp.parentNode.id==='otp')$('otpBtn').disabled=!grp.every(x=>x.value);
+  });
+});
+let cd=30;setInterval(()=>{cd=cd>0?cd-1:30;$('cd').textContent=cd},1000);
+
+/* vérification identité */
+let vDone=1;
+function verifyStep(btn){
+  const li=btn.parentNode;btn.textContent='…';
+  setTimeout(()=>{li.classList.add('done');li.querySelector('.ic').textContent='✓';btn.remove();vDone++;
+    const p=Math.round(vDone/4*100);$('vRing').style.setProperty('--p',p+'%');$('vPct').textContent=p+'%';
+    toast(p===100?'🎉 Profil 100% vérifié':'Étape validée ✓');},900);
+}
+
+/* recherche */
+const CI=", Côte d'Ivoire";
+function dirSrc(a,b){return 'https://maps.google.com/maps?saddr='+encodeURIComponent(a+CI)+'&daddr='+encodeURIComponent(b+CI)+'&output=embed&hl=fr'}
+function placeSrc(q){return 'https://maps.google.com/maps?q='+encodeURIComponent(q+CI)+'&z=15&output=embed&hl=fr'}
+function setFrame(id,src){const f=$(id);if(f&&f.getAttribute('src')!==src)f.setAttribute('src',src)}
+function refreshMaps(){setFrame('mapSearch',dirSrc($('from').value||'Grand-Bassam',$('to').value||'Cocody'))}
+function refreshPub(){const a=$('pFrom').value.trim(),b=$('pTo').value.trim();if(a&&b)setFrame('mapPub',dirSrc(a,b));else if(a)setFrame('mapPub',placeSrc(a));else setFrame('mapPub',placeSrc('Abidjan'))}
+function swapRoute(){
+  const a=$('from'),b=$('to');[a.value,b.value]=[b.value,a.value];refreshMaps();
+  const s=$('swapBtn');s.classList.add('spin');setTimeout(()=>s.classList.remove('spin'),300);
+}
+function pax(d){paxN=Math.max(1,Math.min(4,paxN+d));$('pax').textContent=paxN}
+function quick(a,b){$('from').value=a;$('to').value=b;search()}
+function search(){
+  const d=document.querySelector('#dateChips .chip.on').textContent;
+  $('resSub').textContent=$('from').value+' → '+$('to').value+' • '+d;
+  go('screen-results');
+  $('skeleton').style.display='block';$('tripList').innerHTML='';
+  setTimeout(()=>{$('skeleton').style.display='none';renderTrips('time')},650);
+}
+function fmt(n){return n.toLocaleString('fr-FR').replace(/\u202f/g,' ')+' FCFA'}
+function renderTrips(by){
+  const l=[...TRIPS];
+  if(by==='price')l.sort((a,b)=>a.p-b.p);if(by==='rate')l.sort((a,b)=>b.r-a.r);if(by==='time')l.sort((a,b)=>a.t.localeCompare(b.t));
+  $('tripList').innerHTML='<p class="card-sub" style="margin-bottom:10px">'+l.length+' trajets correspondent à votre recherche</p>'+l.map(t=>{
+    const k=TRIPS.indexOf(t);
+    return `<div class="card" onclick="openTrip(${k})"><div class="trip-top"><div class="avatar">${t.i}<span class="tick">✓</span></div><div class="trip-info"><div class="trip-name">${t.n} <span class="badge badge-verified">Vérifié</span></div><div class="trip-meta">${String(t.r).replace('.',',')} ★ • ${t.c} trajets • depuis ${t.y}</div></div><div class="trip-time">${t.t}</div></div><div class="trip-bottom"><span class="card-sub">👥 ${t.s} place${t.s>1?'s':''} · ${t.tt} arrivée</span><span class="price">${fmt(t.p)}</span></div></div>`}).join('');
+}
+function sortTrips(el,by){pick(el,'sortChips');renderTrips(by)}
+function openTrip(k){
+  sel=TRIPS[k];
+  $('dName').textContent=sel.n;$('dAv').innerHTML=sel.i+'<span class="tick">✓</span>';
+  $('dMeta').textContent=String(sel.r).replace('.',',')+' ★ • '+sel.c+' trajets';
+  $('dT1').textContent=sel.t;$('dT2').textContent=sel.tt;$('dFrom').textContent=$('from').value;$('dPrice').textContent=fmt(sel.p);
+  go('screen-details');
+}
+
+/* paiement */
+function selPay(el,n){document.querySelectorAll('.payment-method').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');payM=n}
+$('screen-payment').addEventListener('transitionend',()=>{});
+const _show=show;show=function(id){
+  _show(id);
+  if(id==='screen-search')refreshMaps();
+  if(id==='screen-details')setFrame('mapDetail',placeSrc('Station Shell '+$('from').value));
+  if(id==='screen-track')setFrame('mapTrack',dirSrc($('from').value,$('to').value));
+  if(id==='screen-publish')refreshPub();
+  if(id==='screen-payment'){
+    const tot=sel.p*paxN;
+    $('pRoute').textContent=$('from').value+' → '+$('to').value;
+    $('pWho').textContent=document.querySelector('#dateChips .chip.on').textContent+' • '+sel.t+' • '+sel.n;
+    $('pPax').textContent=paxN+' place'+(paxN>1?'s':'');
+    $('pPrice').textContent=fmt(tot);$('pTotal').textContent=fmt(tot);$('payBtn').textContent='Payer '+fmt(tot);
+  }
+};
+function pay(){
+  const b=$('payBtn');b.disabled=true;b.textContent='Validation en cours…';
+  setTimeout(()=>{
+    b.disabled=false;
+    booked={t:sel,pay:payM};
+    $('cSub').textContent=$('from').value+' → '+$('to').value+' avec '+sel.n;
+    $('cT').textContent=sel.t;$('cPay').textContent=payM+' ✅';
+    renderUpcoming();
+    go('screen-confirmation');
+  },1200);
+}
+let PIN='4827';
+function makePin(){$('pin').innerHTML=PIN.split('').map(c=>'<span>'+c+'</span>').join('');$('pin2').textContent=PIN.split('').join(' ')}
+
+/* mes trajets */
+function renderUpcoming(){
+  const b=booked?`<div class="card" onclick="go('screen-confirmation')"><div class="card-row"><span class="card-sub">Aujourd'hui • ${booked.t.t}</span><span class="badge badge-verified" style="margin:0">Confirmé</span></div><div class="card-title">${$('from').value} → ${$('to').value}</div><p class="card-sub">avec ${booked.t.n} · ${booked.pay} · Code <b>${PIN}</b></p></div>`:'';
+  $('tripsUp').innerHTML=b||'<div class="empty"><div class="big"><svg class="ic xl"><use href="#i-road"/></svg></div><b>Aucun trajet à venir</b><p style="margin:6px 0 16px;font-size:13px">Réservez votre première place en 30 secondes.</p><button class="btn-primary" style="max-width:240px" onclick="go(\'screen-search\',true)">Trouver un trajet</button></div>';
+}
+function tabTrips(w){$('tUp').classList.toggle('on',w==='up');$('tPast').classList.toggle('on',w==='past');$('tripsUp').style.display=w==='up'?'block':'none';$('tripsPast').style.display=w==='past'?'block':'none'}
+renderUpcoming();
+
+/* chat */
+function say(txt){
+  const i=$('chatIn');const m=txt||i.value.trim();if(!m)return;i.value='';
+  const c=$('chat');c.insertAdjacentHTML('beforeend','<div class="bubble out">'+m.replace(/</g,'&lt;')+'</div>');
+  $('screen-chat').scrollTop=9999;
+  setTimeout(()=>{c.insertAdjacentHTML('beforeend','<div class="bubble in">👍 Bien reçu !</div>');$('screen-chat').scrollTop=9999},900);
+}
+/* avis */
+function stars(n){document.querySelectorAll('#stars span').forEach((s,i)=>s.classList.toggle('on',i<n))}
+/* publication */
+let seatsN=3;
+function seats(d){seatsN=Math.max(1,Math.min(6,seatsN+d));$('seats').textContent=seatsN;sum()}
+function sum(){const p=parseInt(($('pPriceIn').value||'0').replace(/\D/g,''))||0;$('gain').textContent=fmt(p*seatsN)}
+/* init */
+show('screen-onboarding');
+</script>
 </body>
 </html>
