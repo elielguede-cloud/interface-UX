@@ -26,32 +26,43 @@ html,body{touch-action:none}
 .stage{position:relative;width:430px;height:900px;transform-origin:center center;transform-style:preserve-3d}
 .rig{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .body3d{position:absolute;inset:0;transform-style:preserve-3d;
-  --rail:linear-gradient(90deg,#2a2a2d,#6d6d73 16%,#38383d 50%,#6d6d73 84%,#242427);
-  --frame:linear-gradient(145deg,#8e8e93,#3a3a3c 35%,#1c1c1e 60%,#6b6b70);
-  --back:linear-gradient(150deg,#34343a,#111113 70%);
-  --lens:#0a0a0c;--word:rgba(255,255,255,.78)}
-.body3d.f-argent{--word:rgba(17,17,17,.85);--rail:linear-gradient(90deg,#9a9aa0,#f2f2f5 16%,#b7b7bd 50%,#f2f2f5 84%,#8c8c92);--frame:linear-gradient(145deg,#f4f4f6,#b9b9be 40%,#8f8f95 62%,#e6e6ea);--back:linear-gradient(150deg,#f1f1f3,#bdbdc2 70%)}
-.body3d.f-jaune{--word:rgba(17,17,17,.85);--rail:linear-gradient(90deg,#a98400,#ffe36b 16%,#e2b600 50%,#ffe36b 84%,#9b7700);--frame:linear-gradient(145deg,#ffe36b,#e0b400 40%,#b88f00 62%,#ffd84d);--back:linear-gradient(150deg,#ffdf4d,#f0b800 70%)}
+  --rail:linear-gradient(90deg,#3a131d,#a65c6c 16%,#6a2535 50%,#a65c6c 84%,#35111a);
+  --frame:linear-gradient(145deg,#b46c7a,#6a2535 38%,#3d141e 62%,#9a5262);
+  --back:linear-gradient(150deg,#84394c,#5d2331 48%,#431520);
+  --bumpface:linear-gradient(145deg,#93455a,#63273a 58%,#4b1a29);
+  --ring:#8f4a5c;--ring2:#3a121b;--mono:rgba(255,255,255,.30);--word:rgba(255,255,255,.34)}
+.body3d.f-noir{--rail:linear-gradient(90deg,#2a2a2d,#6d6d73 16%,#38383d 50%,#6d6d73 84%,#242427);--frame:linear-gradient(145deg,#8e8e93,#3a3a3c 35%,#1c1c1e 60%,#6b6b70);--back:linear-gradient(150deg,#34343a,#111113 70%);--bumpface:linear-gradient(145deg,#3f3f45,#1c1c1f 60%,#111113);--ring:#8e8e93;--ring2:#2a2a2d;--mono:rgba(255,255,255,.26);--word:rgba(255,255,255,.4)}
+.body3d.f-argent{--rail:linear-gradient(90deg,#9a9aa0,#f2f2f5 16%,#b7b7bd 50%,#f2f2f5 84%,#8c8c92);--frame:linear-gradient(145deg,#f4f4f6,#b9b9be 40%,#8f8f95 62%,#e6e6ea);--back:linear-gradient(150deg,#f1f1f3,#bdbdc2 70%);--bumpface:linear-gradient(145deg,#f7f7f9,#cacace 60%,#b3b3b9);--ring:#a0a0a6;--ring2:#5c5c60;--mono:rgba(0,0,0,.22);--word:rgba(17,17,17,.45)}
+.body3d.f-jaune{--rail:linear-gradient(90deg,#a98400,#ffe36b 16%,#e2b600 50%,#ffe36b 84%,#9b7700);--frame:linear-gradient(145deg,#ffe36b,#e0b400 40%,#b88f00 62%,#ffd84d);--back:linear-gradient(150deg,#ffdf4d,#f0b800 70%);--bumpface:linear-gradient(145deg,#ffe670,#f2c000 60%,#d6a600);--ring:#b88f00;--ring2:#6f5600;--mono:rgba(0,0,0,.25);--word:rgba(17,17,17,.5)}
 .layer{position:absolute;inset:0;border-radius:68px;background:var(--rail)}
 .btn3d{position:absolute;width:10px;background:var(--rail);border-radius:3px}
 .iphone{
-  position:absolute;left:0;top:0;width:430px;height:900px;border-radius:68px;padding:12px;
+  position:absolute;left:0;top:0;width:430px;height:900px;border-radius:68px;padding:10px;
   background:var(--frame);backface-visibility:hidden;-webkit-backface-visibility:hidden;
   transform:translateZ(22px);
-  box-shadow:0 0 0 2px #0a0a0a,inset 0 0 6px rgba(255,255,255,.35);
+  box-shadow:0 0 0 2px rgba(0,0,0,.55),inset 0 0 6px rgba(255,255,255,.35);
 }
 .glare{position:absolute;inset:0;border-radius:68px;pointer-events:none;z-index:900;mix-blend-mode:screen;
   background:linear-gradient(112deg,rgba(255,255,255,0) calc(var(--gx,50%) - 22%),rgba(255,255,255,.16) var(--gx,50%),rgba(255,255,255,0) calc(var(--gx,50%) + 22%))}
-.back3d{position:absolute;left:0;top:0;width:430px;height:900px;border-radius:68px;background:var(--back);
-  transform:translateZ(-22px) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  box-shadow:0 0 0 2px #0a0a0a,inset 0 0 10px rgba(255,255,255,.25);overflow:hidden}
-.back3d::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(255,255,255,.08))}
-.camplate{position:absolute;left:26px;top:26px;width:176px;height:176px;border-radius:46px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(0,0,0,.35));box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 6px 16px rgba(0,0,0,.35)}
-.lens{position:absolute;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b4560,var(--lens) 55%);box-shadow:0 0 0 5px #8e8e93,0 0 0 8px #3a3a3c,inset 0 0 8px #000}
-.lens::after{content:"";position:absolute;left:18px;top:16px;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.45);filter:blur(1.5px)}
-.flash{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff6c9,#e8d27a);box-shadow:0 0 0 3px #4a4a4e}
-.back-logo{position:absolute;left:50%;top:560px;width:150px;height:150px;transform:translateX(-50%);background:#fff;border-radius:38px;padding:14px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.back-word{position:absolute;left:0;right:0;top:732px;text-align:center;font-size:19px;font-weight:800;letter-spacing:6px;color:var(--word)}
+/* dos : verre satiné + bloc photo en relief pleine largeur */
+.backgrp{position:absolute;left:0;top:0;width:430px;height:900px;transform-style:preserve-3d;transform:translateZ(-22px) rotateY(180deg)}
+.back3d{position:absolute;inset:0;border-radius:68px;background:var(--back);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+  box-shadow:0 0 0 2px rgba(0,0,0,.5),inset 0 0 10px rgba(255,255,255,.25)}
+.back3d::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.16),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(255,255,255,.07));pointer-events:none}
+.panel{position:absolute;left:10px;right:10px;top:236px;bottom:10px;border-radius:58px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 16px 30px rgba(0,0,0,.18)}
+.mono{position:absolute;left:50%;top:540px;width:150px;height:150px;transform:translateX(-50%);color:var(--mono)}
+.back-word{position:absolute;left:0;right:0;top:705px;text-align:center;font-size:17px;font-weight:800;letter-spacing:6px;color:var(--word)}
+.bump{position:absolute;left:20px;top:24px;width:390px;height:240px;transform-style:preserve-3d}
+.bl{position:absolute;inset:0;border-radius:58px;background:var(--rail)}
+.bface{position:absolute;inset:0;border-radius:58px;background:var(--bumpface);transform:translateZ(16px);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.16),inset 0 -14px 26px rgba(0,0,0,.22),inset 0 12px 22px rgba(255,255,255,.08)}
+.lens{position:absolute;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#54466f,#0b0910 62%);
+  box-shadow:0 0 0 5px var(--ring),0 0 0 8px var(--ring2),0 8px 14px rgba(0,0,0,.45),inset 0 0 12px #000}
+.lens::before{content:"";position:absolute;inset:17px;border-radius:50%;border:2px solid rgba(255,255,255,.09);background:radial-gradient(circle at 62% 66%,rgba(130,105,220,.4),transparent 58%)}
+.lens::after{content:"";position:absolute;left:22px;top:18px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.45);filter:blur(2px)}
+.flash{position:absolute;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffbe0,#e9d27c 70%);box-shadow:0 0 0 4px var(--ring),0 0 0 6px var(--ring2)}
+.mic{position:absolute;width:9px;height:9px;border-radius:50%;background:#16090d;box-shadow:0 0 0 2px var(--ring2)}
+.lidar{position:absolute;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#050406,#17090e);box-shadow:0 0 0 3px var(--ring),0 0 0 5px var(--ring2)}
 .ground{position:absolute;left:50%;top:922px;width:420px;height:46px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.65),rgba(0,0,0,0) 70%);filter:blur(7px);pointer-events:none}
 /* interface 3D */
 .badge3d{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);color:#fff;padding:9px 16px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:1.4px;white-space:nowrap}
@@ -64,8 +75,8 @@ html,body{touch-action:none}
 .ctl .sw.on{border-color:#FFD200;box-shadow:0 0 0 2px #111,0 0 0 4px #FFD200;background-clip:padding-box}
 .hint3d{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:40;color:rgba(255,255,255,.55);font-size:12px;font-weight:600;letter-spacing:.4px;transition:opacity .6s;pointer-events:none;text-align:center;width:90vw}
 @media (max-width:520px){.ctl button{padding:9px 9px;font-size:12px}.badge3d{font-size:10px;padding:7px 11px}}
-.bezel{width:100%;height:100%;background:#000;border-radius:56px;padding:4px;overflow:hidden}
-.viewport{position:relative;width:100%;height:100%;background:#fff;border-radius:52px;overflow:hidden}
+.bezel{width:100%;height:100%;background:#000;border-radius:58px;padding:3px;overflow:hidden}
+.viewport{position:relative;width:100%;height:100%;background:#fff;border-radius:55px;overflow:hidden}
 .island{
   position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:34px;background:#000;border-radius:20px;z-index:300;
   display:flex;align-items:center;justify-content:flex-end;padding-right:12px;
@@ -266,6 +277,7 @@ body.reduce *{animation:none!important}
 </svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-gear" viewBox="0 0 100 100"><path fill-rule="evenodd" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M41.5 18.1 L43.1 6.5 L56.9 6.5 L58.5 18.1 L66.5 21.4 L75.9 14.4 L85.6 24.1 L78.6 33.5 L81.9 41.5 L93.5 43.1 L93.5 56.9 L81.9 58.5 L78.6 66.5 L85.6 75.9 L75.9 85.6 L66.5 78.6 L58.5 81.9 L56.9 93.5 L43.1 93.5 L41.5 81.9 L33.5 78.6 L24.1 85.6 L14.4 75.9 L21.4 66.5 L18.1 58.5 L6.5 56.9 L6.5 43.1 L18.1 41.5 L21.4 33.5 L14.4 24.1 L24.1 14.4 L33.5 21.4Z M50 36 A14 14 0 1 0 50.01 36Z"/></symbol>
+<symbol id="logo-mono" viewBox="0 0 100 100"><path d="M50 91 C50 91 21 63 21 42 A29 29 0 0 1 79 42 C79 63 50 91 50 91Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><g fill="currentColor"><rect x="14" y="40" width="9" height="9"/><rect x="32" y="40" width="9" height="9"/><rect x="50" y="40" width="9" height="9"/><rect x="68" y="40" width="9" height="9"/><rect x="23" y="49" width="9" height="9"/><rect x="41" y="49" width="9" height="9"/><rect x="59" y="49" width="9" height="9"/><rect x="77" y="49" width="9" height="9"/></g></symbol>
 <symbol id="i-docok" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M72 44 V28 A12 12 0 0 0 60 16 H28 A12 12 0 0 0 16 28 V72 A12 12 0 0 0 28 84 H44"/><path d="M30 28 H54 M30 42 H66 M30 54 H52 M30 66 H44"/><circle cx="72" cy="68" r="17"/><path d="M64 68 L70 74 L81 62"/></g></symbol>
 <symbol id="i-history" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 52 A27 27 0 1 0 31 31"/><path d="M25 27 V41 H39"/><path d="M50 34 V51 L62 61"/></g></symbol>
 <symbol id="i-sos" viewBox="0 0 100 100"><circle cx="58" cy="47" r="38" fill="#F93B57" stroke="#111" stroke-width="5"/><path d="M40 16 Q48 11 54 12" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><text x="62" y="58" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="27" text-anchor="middle" fill="#111">SOS</text><path d="M9 33 Q4 43 15 59 Q31 84 58 93 Q70 95 75 86 L67 76 Q63 72 57 74 L52 76 Q41 70 31 57 Q27 50 29 45 L31 39 Q32 34 28 32 L20 22 Q12 24 9 33Z" fill="#4CD395" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M20 22 L28 12 Q34 10 38 16 L28 32Z M67 76 L76 68 Q81 70 84 76 L75 86Z" fill="#B9C5D1" stroke="#111" stroke-width="4" stroke-linejoin="round"/></symbol>
@@ -287,10 +299,23 @@ body.reduce *{animation:none!important}
 <div class="btn3d" style="left:-5px;top:215px;height:62px;transform:translateX(-2px) rotateY(90deg)"></div>
 <div class="btn3d" style="left:-5px;top:290px;height:62px;transform:translateX(-2px) rotateY(90deg)"></div>
 <div class="btn3d" style="left:425px;top:230px;height:104px;transform:translateX(2px) rotateY(90deg)"></div>
-<div class="back3d">
-  <div class="camplate"><div class="lens" style="left:20px;top:20px"></div><div class="lens" style="left:88px;top:20px"></div><div class="lens" style="left:54px;top:88px"></div><div class="flash" style="left:136px;top:96px"></div></div>
-  <div class="back-logo"><svg style="width:100%;height:100%"><use href="#logo"/></svg></div>
-  <div class="back-word">TRAJETPARTAGÉ</div>
+<div class="backgrp">
+  <div class="back3d">
+    <div class="panel"></div>
+    <svg class="mono"><use href="#logo-mono"/></svg>
+    <div class="back-word">TRAJETPARTAGÉ</div>
+  </div>
+  <div class="bump">
+    <div class="bl" style="transform:translateZ(2px)"></div><div class="bl" style="transform:translateZ(4px)"></div><div class="bl" style="transform:translateZ(6px)"></div><div class="bl" style="transform:translateZ(8px)"></div><div class="bl" style="transform:translateZ(10px)"></div><div class="bl" style="transform:translateZ(12px)"></div><div class="bl" style="transform:translateZ(14px)"></div>
+    <div class="bface">
+      <div class="lens" style="left:10px;top:28px"></div>
+      <div class="lens" style="left:114px;top:82px"></div>
+      <div class="lens" style="left:10px;top:138px"></div>
+      <div class="flash" style="left:318px;top:56px"></div>
+      <div class="mic" style="left:329px;top:121px"></div>
+      <div class="lidar" style="left:319px;top:170px"></div>
+    </div>
+  </div>
 </div>
 <div class="iphone">
 <div class="bezel">
@@ -677,7 +702,7 @@ body.reduce *{animation:none!important}
 <div class="ctl" id="ctl">
   <button data-v="face" class="on">Face</button><button data-v="tq">3/4</button><button data-v="side">Côté</button><button data-v="back">Dos</button>
   <span class="sep"></span>
-  <button class="sw on" data-c="" style="background:#1c1c1e" aria-label="Noir"></button><button class="sw" data-c="f-argent" style="background:#d9d9de" aria-label="Argent"></button><button class="sw" data-c="f-jaune" style="background:#FFD200" aria-label="Jaune taxi"></button>
+  <button class="sw on" data-c="" style="background:linear-gradient(145deg,#a65c6c,#4a1a28)" aria-label="Bordeaux"></button><button class="sw" data-c="f-noir" style="background:#1c1c1e" aria-label="Noir"></button><button class="sw" data-c="f-argent" style="background:#d9d9de" aria-label="Argent"></button><button class="sw" data-c="f-jaune" style="background:#FFD200" aria-label="Jaune taxi"></button>
   <span class="sep"></span>
   <button id="autoBtn" class="on">⟳ Auto</button>
 </div>
